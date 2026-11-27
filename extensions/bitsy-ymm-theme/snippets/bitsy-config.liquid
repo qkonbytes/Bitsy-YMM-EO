@@ -1,0 +1,37 @@
+{%- comment -%}
+  Prints the storefront config for bitsy.js.
+  Every Bitsy block renders it; the script merges them.
+  EMD version: uses Supabase direct REST (no App Proxy, no Storefront token).
+  Optional: s = the nav bar embed's settings, for the My Garage popup texts.
+{%- endcomment -%}
+<script type="application/json" data-bitsy-config>
+{
+  "supabaseUrl": "https://mpvhnycxwntslepogfuc.supabase.co",
+  "supabaseKey": "sb_publishable_shCSxRk-MJJDWblwk9IJwQ_iCwrl3CT",
+  "root": {{ routes.root_url | json }},
+  "cartAdd": {{ routes.cart_add_url | append: '.js' | json }},
+  "cartUrl": {{ routes.cart_url | json }},
+  "moneyFormat": {{ shop.money_format | json }},
+  "settings": {
+    "results": {
+      "pageHandle": "ymm-results",
+      "perPage": 24,
+      "outOfStockLast": true,
+      "filters": { "price": true, "inStock": true, "productType": true, "brand": true }
+    },
+    "garage": { "enabled": true, "maxVehicles": 5 }
+  }
+  {%- if s -%},
+  "garageText": {
+    "title": {{ s.garage_title | default: "My Garage" | json }},
+    "empty": {{ s.garage_empty | default: "No vehicles saved yet." | json }},
+    "add": {{ s.garage_add | default: "+ Add a vehicle" | json }},
+    "shop": {{ s.garage_shop | default: "Shop parts for selected vehicle" | json }},
+    "full": {{ s.garage_full | default: "Garage full: remove a vehicle to add one" | json }},
+    "save": {{ s.garage_save | default: "Save to garage" | json }},
+    "cancel": {{ s.garage_cancel | default: "Cancel" | json }},
+    "selected": {{ s.garage_selected | default: "Selected" | json }}
+  }
+  {%- endif %}
+}
+</script>

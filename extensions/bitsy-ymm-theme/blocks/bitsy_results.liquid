@@ -1,0 +1,117 @@
+{% schema %}
+{
+  "name": "Bitsy Results",
+  "target": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#e63e2f"
+    },
+    {
+      "type": "select",
+      "id": "cols",
+      "label": "Columns (desktop)",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "cols_mobile",
+      "label": "Columns (mobile)",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "per_page",
+      "label": "Products per page",
+      "options": [
+        { "value": "12", "label": "12" },
+        { "value": "24", "label": "24" },
+        { "value": "36", "label": "36" },
+        { "value": "48", "label": "48" }
+      ],
+      "default": "24"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show filters sidebar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "Show sort dropdown",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_brand",
+      "label": "Show brand on cards",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sku",
+      "label": "Show SKU on cards",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock",
+      "label": "Show stock status on cards",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_fit_badge",
+      "label": "Show 'Fits your vehicle' badge",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_atc",
+      "label": "Show Add to Cart button",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
+
+{%- render 'bitsy-config', s: block.settings -%}
+{%- render 'bitsy-style', s: block.settings -%}
+
+<div class="bitsy" data-bitsy-results data-mode="page"
+  data-cols="{{ block.settings.cols | default: 4 }}"
+  data-cols-m="{{ block.settings.cols_mobile | default: 2 }}"
+  data-per-page="{{ block.settings.per_page | default: 24 }}"
+  data-show-sort="{{ block.settings.show_sort }}"
+  data-f-price="{{ block.settings.show_filters }}"
+  data-f-stock="{{ block.settings.show_filters }}"
+  data-f-type="{{ block.settings.show_filters }}"
+  data-f-brand="{{ block.settings.show_filters }}"
+  data-t-loading="Finding parts that fit…"
+  data-t-choose="Choose your vehicle above to see the parts that fit."
+  data-t-count="{count} parts found"
+>
+  <div class="bitsy-results__header">
+    <span class="bitsy-results__vehicle-label" data-results-vehicle></span>
+    <a href="/" class="bitsy-link">Change vehicle</a>
+  </div>
+  <span class="bitsy-results__count" data-results-count></span>
+  <div data-results-out></div>
+</div>
+
+{{ 'bitsy.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'bitsy.js' | asset_url }}" defer></script>

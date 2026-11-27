@@ -1,0 +1,94 @@
+{% schema %}
+{
+  "name": "Bitsy YMM Search",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find Parts For Your Vehicle"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#e63e2f"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button label",
+      "default": "Find Parts"
+    },
+    {
+      "type": "select",
+      "id": "sel_layout",
+      "label": "Dropdown layout",
+      "options": [
+        { "value": "row",  "label": "Row (horizontal)" },
+        { "value": "grid", "label": "Grid" },
+        { "value": "col",  "label": "Column (stacked)" }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_labels",
+      "label": "Show field labels",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_advance",
+      "label": "Auto-advance to next dropdown",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "prefill",
+      "label": "Pre-fill from active garage vehicle",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_garage",
+      "label": "Show My Garage button",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "btn_width",
+      "label": "Button width (desktop)",
+      "options": [
+        { "value": "auto", "label": "Auto" },
+        { "value": "full", "label": "Full width" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "btn_width_m",
+      "label": "Button width (mobile)",
+      "options": [
+        { "value": "auto", "label": "Auto" },
+        { "value": "full", "label": "Full width" }
+      ],
+      "default": "full"
+    }
+  ]
+}
+{% endschema %}
+
+{%- render 'bitsy-config', s: block.settings -%}
+{%- render 'bitsy-style', s: block.settings -%}
+
+<div class="bitsy">
+  {%- if block.settings.heading != blank -%}
+    <div class="bitsy-search__heading">{{ block.settings.heading }}</div>
+  {%- endif -%}
+  {%- render 'bitsy-ymm', s: block.settings, after: 'results' -%}
+</div>
+
+{{ 'bitsy.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'bitsy.js' | asset_url }}" defer></script>
