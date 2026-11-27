@@ -11,155 +11,445 @@
     },
     {
       "type": "color",
-      "id": "accent_color",
-      "label": "Accent Color",
+      "id": "bar_bg",
+      "label": "Bar background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "dropdown_bg",
+      "label": "Dropdown background",
+      "default": "#2d2d2d"
+    },
+    {
+      "type": "color",
+      "id": "dropdown_border",
+      "label": "Dropdown border",
+      "default": "#444444"
+    },
+    {
+      "type": "color",
+      "id": "dropdown_text",
+      "label": "Dropdown text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button color",
       "default": "#c0392b"
     },
     {
-      "type": "range",
-      "id": "max_width",
-      "label": "Width %",
-      "min": 20,
-      "max": 100,
-      "step": 5,
-      "default": 100,
-      "unit": "%"
+      "type": "color",
+      "id": "btn_text",
+      "label": "Button text color",
+      "default": "#ffffff"
     },
     {
-      "type": "select",
-      "id": "alignment",
-      "label": "Alignment",
-      "options": [
-        { "value": "left", "label": "Left" },
-        { "value": "center", "label": "Center" },
-        { "value": "right", "label": "Right" }
-      ],
-      "default": "left"
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button label",
+      "default": "Find Parts"
+    },
+    {
+      "type": "range",
+      "id": "bar_padding_v",
+      "label": "Bar padding (vertical, px)",
+      "min": 6,
+      "max": 32,
+      "step": 2,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "bar_padding_h",
+      "label": "Bar padding (horizontal, px)",
+      "min": 8,
+      "max": 80,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "dropdown_height",
+      "label": "Dropdown height (px)",
+      "min": 32,
+      "max": 60,
+      "step": 2,
+      "default": 44,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "dropdown_radius",
+      "label": "Dropdown corner radius (px)",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "default": 6,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "btn_radius",
+      "label": "Button corner radius (px)",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "default": 6,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font size (px)",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_advance",
+      "label": "Auto-advance to next dropdown",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "prefill",
+      "label": "Pre-fill from active garage vehicle",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_garage",
+      "label": "Show My Garage button",
+      "default": true
     }
   ]
 }
 {% endschema %}
 
-<div class="bitsy-ymm-search" id="bitsy-ymm-search">
-  <div class="bitsy-ymm-inner">
-    <span class="bitsy-ymm-heading">{{ block.settings.heading }}</span>
-    <div class="bitsy-ymm-dropdowns">
-      <select id="bitsy-make" class="bitsy-ymm-select">
-        <option value="">Select Make</option>
-      </select>
-      <select id="bitsy-model" class="bitsy-ymm-select" disabled>
-        <option value="">Select Model</option>
-      </select>
-      <select id="bitsy-year" class="bitsy-ymm-select" disabled>
-        <option value="">Select Year</option>
-      </select>
-      <button
-        id="bitsy-search-btn"
-        class="bitsy-ymm-btn"
-        disabled
-      >
-        Find Parts
-      </button>
-    </div>
-  </div>
-</div>
+{%- render 'bitsy-config' -%}
 
 <style>
-  .bitsy-ymm-search {
-    padding: 1rem 1.25rem;
-    background: #1a1a1a;
-    border: 1px solid {{ block.settings.accent_color }};
-    border-radius: 8px;
-    margin-bottom: 1.5rem;
-    max-width: {{ block.settings.max_width }}%;
-    {% if block.settings.alignment == 'center' %}
-      margin-left: auto;
-      margin-right: auto;
-    {% elsif block.settings.alignment == 'right' %}
-      margin-left: auto;
-      margin-right: 0;
-    {% else %}
-      margin-left: 0;
-      margin-right: auto;
-    {% endif %}
-  }
-  .bitsy-ymm-inner {
+  .emd-ymm-bar {
     display: flex;
     align-items: center;
     gap: 1rem;
-    flex-wrap: wrap;
+    padding: {{ block.settings.bar_padding_v }}px {{ block.settings.bar_padding_h }}px;
+    background: {{ block.settings.bar_bg }};
+    width: 100%;
+    box-sizing: border-box;
   }
-  .bitsy-ymm-heading {
-    font-weight: 600;
-    font-size: 0.9rem;
+  .emd-ymm-bar__label {
+    font-size: {{ block.settings.font_size }}px;
+    font-weight: 700;
+    color: {{ block.settings.heading_color }};
     white-space: nowrap;
-    color: #ffffff;
+    flex-shrink: 0;
   }
-  .bitsy-ymm-dropdowns {
+  .emd-ymm-bar__fields {
     display: flex;
     gap: 0.5rem;
-    flex-wrap: wrap;
+    flex: 1;
     align-items: center;
-    flex: 1;
+    flex-wrap: wrap;
   }
-  .bitsy-ymm-select {
-    padding: 0.45rem 2rem 0.45rem 0.75rem;
-    border: 1px solid #3a3a3a;
-    border-radius: 5px;
-    font-size: 0.85rem;
-    background: #2a2a2a;
-    color: #cccccc;
-    cursor: pointer;
+  .emd-ymm-bar__select {
     flex: 1;
-    min-width: 110px;
+    min-width: 120px;
+    height: {{ block.settings.dropdown_height }}px;
+    padding: 0 2.2rem 0 0.85rem;
+    background-color: {{ block.settings.dropdown_bg }};
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    border: 1px solid {{ block.settings.dropdown_border }};
+    border-radius: {{ block.settings.dropdown_radius }}px;
+    color: {{ block.settings.dropdown_text }};
+    font-size: {{ block.settings.font_size }}px;
     appearance: none;
     -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.6rem center;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s;
   }
-  .bitsy-ymm-select:disabled {
-    opacity: 0.4;
+  .emd-ymm-bar__select:focus {
+    border-color: {{ block.settings.btn_bg }};
+  }
+  .emd-ymm-bar__select:disabled {
+    opacity: 0.38;
     cursor: not-allowed;
   }
-  .bitsy-ymm-select option {
-    background: #2a2a2a;
-    color: #cccccc;
+  .emd-ymm-bar__select option {
+    background: {{ block.settings.dropdown_bg }};
+    color: {{ block.settings.dropdown_text }};
   }
-  .bitsy-ymm-btn {
-    padding: 0.45rem 1.25rem;
+  .emd-ymm-bar__btn {
+    height: {{ block.settings.dropdown_height }}px;
+    padding: 0 1.4rem;
+    background: {{ block.settings.btn_bg }};
+    color: {{ block.settings.btn_text }};
     border: none;
-    border-radius: 5px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
+    border-radius: {{ block.settings.btn_radius }}px;
+    font-size: {{ block.settings.font_size }}px;
+    font-weight: 700;
     white-space: nowrap;
-    background: {{ block.settings.accent_color }};
-    color: #ffffff;
+    cursor: pointer;
+    flex-shrink: 0;
     transition: opacity 0.15s;
   }
-  .bitsy-ymm-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
+  .emd-ymm-bar__btn:hover { opacity: 0.88; }
+  .emd-ymm-bar__btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .emd-ymm-bar__garage {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0 0.25rem;
+    color: {{ block.settings.heading_color }};
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: {{ block.settings.font_size }}px;
+    flex-shrink: 0;
+    position: relative;
   }
-  .bitsy-ymm-btn:not(:disabled):hover {
-    opacity: 0.85;
+  .emd-ymm-bar__garage-count {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background: {{ block.settings.btn_bg }};
+    color: {{ block.settings.btn_text }};
+    font-size: 10px;
+    font-weight: 700;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .emd-ymm-bar__msg {
+    font-size: 0.8rem;
+    color: #f87171;
+    white-space: nowrap;
   }
   @media (max-width: 768px) {
-    .bitsy-ymm-search {
-      max-width: 100%;
-      margin-left: 0;
-      margin-right: 0;
+    .emd-ymm-bar {
+      flex-wrap: wrap;
+      padding: 0.85rem 1rem;
     }
-    .bitsy-ymm-inner {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .bitsy-ymm-heading { text-align: center; }
-    .bitsy-ymm-dropdowns { flex-direction: column; }
-    .bitsy-ymm-select { width: 100%; min-width: unset; }
-    .bitsy-ymm-btn { width: 100%; padding: 0.75rem; }
+    .emd-ymm-bar__label { width: 100%; }
+    .emd-ymm-bar__fields { width: 100%; }
+    .emd-ymm-bar__select { flex: 1 1 calc(50% - 0.25rem); min-width: 0; }
+    .emd-ymm-bar__btn { width: 100%; }
   }
 </style>
 
-<script src="{{ 'ymm.js' | asset_url }}" defer></script>
+<div class="emd-ymm-bar" id="emd-ymm-bar">
+  <span class="emd-ymm-bar__label">{{ block.settings.heading }}</span>
+  <div class="emd-ymm-bar__fields">
+    <select class="emd-ymm-bar__select" id="emd-make">
+      <option value="">Select Make</option>
+    </select>
+    <select class="emd-ymm-bar__select" id="emd-model" disabled>
+      <option value="">Select Model</option>
+    </select>
+    <select class="emd-ymm-bar__select" id="emd-year" disabled>
+      <option value="">Select Year</option>
+    </select>
+  </div>
+  <button class="emd-ymm-bar__btn" id="emd-find-btn" disabled>
+    {{ block.settings.btn_label }}
+  </button>
+  {%- if block.settings.show_garage -%}
+  <button class="emd-ymm-bar__garage" id="emd-garage-btn" title="My Garage" aria-label="My Garage">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+      <path d="M7 21v-6h10v6"/><path d="M7 18h10"/>
+    </svg>
+    <span class="emd-ymm-bar__garage-count" id="emd-garage-count" style="display:none">0</span>
+  </button>
+  {%- endif -%}
+  <span class="emd-ymm-bar__msg" id="emd-ymm-msg" style="display:none"></span>
+</div>
+
+<script>
+(function () {
+  var SUPABASE_URL = 'https://mpvhnycxwntslepogfuc.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_shCSxRk-MJJDWblwk9IJwQ_iCwrl3CT';
+  var RESULTS_PATH = '/pages/ymm-results';
+  var GARAGE_KEY   = 'bitsy:garage';
+  var AUTO_ADVANCE = {{ block.settings.auto_advance | json }};
+  var PREFILL      = {{ block.settings.prefill | json }};
+
+  var makeEl  = document.getElementById('emd-make');
+  var modelEl = document.getElementById('emd-model');
+  var yearEl  = document.getElementById('emd-year');
+  var btn     = document.getElementById('emd-find-btn');
+  var msgEl   = document.getElementById('emd-ymm-msg');
+  var garageBtn   = document.getElementById('emd-garage-btn');
+  var garageCount = document.getElementById('emd-garage-count');
+
+  function sbFetch(path) {
+    return fetch(SUPABASE_URL + '/rest/v1/' + path, {
+      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
+    }).then(function (r) { return r.json(); });
+  }
+
+  function populate(el, rows, valKey, labelKey, placeholder) {
+    el.innerHTML = '<option value="">' + placeholder + '</option>';
+    rows.forEach(function (r) {
+      var o = document.createElement('option');
+      o.value = r[valKey]; o.textContent = r[labelKey] || r[valKey];
+      el.appendChild(o);
+    });
+    el.disabled = false;
+  }
+
+  function msg(text) {
+    if (!msgEl) return;
+    msgEl.textContent = text || '';
+    msgEl.style.display = text ? '' : 'none';
+  }
+
+  function checkReady() {
+    btn.disabled = !yearEl.value;
+  }
+
+  // Load makes on first hover / focus
+  var makesLoaded = false;
+  function ensureMakes() {
+    if (makesLoaded) return;
+    makesLoaded = true;
+    sbFetch('distinct_makes?select=make&order=make.asc').then(function (rows) {
+      populate(makeEl, rows, 'make', 'make', 'Select Make');
+      // Prefill from garage
+      if (PREFILL) {
+        try {
+          var g = JSON.parse(localStorage.getItem(GARAGE_KEY) || 'null');
+          if (g && g.active && g.vehicles) {
+            var v = g.vehicles.filter(function (x) { return x.id === g.active; })[0];
+            if (v && v.make) {
+              makeEl.value = v.make.id || v.make.name || '';
+              if (makeEl.value) makeEl.dispatchEvent(new Event('change'));
+              // year + model filled by cascading change events
+              if (v.model) modelEl._prefillModel = v.model.id || v.model.name;
+              if (v.year)  yearEl._prefillYear  = String(v.year);
+            }
+          }
+        } catch (e) {}
+      }
+    }).catch(function () { msg('Could not load makes.'); makesLoaded = false; });
+  }
+
+  ['pointerenter','focus','pointerdown','touchstart'].forEach(function (ev) {
+    makeEl.addEventListener(ev, ensureMakes, { passive: true });
+  });
+
+  makeEl.addEventListener('change', function () {
+    msg('');
+    modelEl.innerHTML = '<option value="">Select Model</option>';
+    modelEl.disabled = true;
+    yearEl.innerHTML  = '<option value="">Select Year</option>';
+    yearEl.disabled = true;
+    btn.disabled = true;
+    if (!makeEl.value) return;
+    modelEl.innerHTML = '<option value="">Loading…</option>';
+    sbFetch('distinct_models?select=model&make=eq.' + encodeURIComponent(makeEl.value) + '&order=model.asc')
+      .then(function (rows) {
+        populate(modelEl, rows, 'model', 'model', 'Select Model');
+        // prefill
+        if (modelEl._prefillModel) {
+          modelEl.value = modelEl._prefillModel;
+          delete modelEl._prefillModel;
+          if (modelEl.value) {
+            if (AUTO_ADVANCE) modelEl.focus();
+            modelEl.dispatchEvent(new Event('change'));
+          }
+        } else if (AUTO_ADVANCE) modelEl.focus();
+      }).catch(function () { msg('Could not load models.'); });
+  });
+
+  modelEl.addEventListener('change', function () {
+    msg('');
+    yearEl.innerHTML = '<option value="">Select Year</option>';
+    yearEl.disabled = true;
+    btn.disabled = true;
+    if (!modelEl.value) return;
+    yearEl.innerHTML = '<option value="">Loading…</option>';
+    sbFetch('distinct_years?select=year&make=eq.' + encodeURIComponent(makeEl.value) + '&model=eq.' + encodeURIComponent(modelEl.value) + '&order=year.desc')
+      .then(function (rows) {
+        populate(yearEl, rows, 'year', 'year', 'Select Year');
+        // prefill
+        if (yearEl._prefillYear) {
+          yearEl.value = yearEl._prefillYear;
+          delete yearEl._prefillYear;
+          checkReady();
+          if (AUTO_ADVANCE && yearEl.value) btn.focus();
+        } else {
+          checkReady();
+          if (AUTO_ADVANCE) yearEl.focus();
+        }
+      }).catch(function () { msg('Could not load years.'); });
+  });
+
+  yearEl.addEventListener('change', checkReady);
+
+  btn.addEventListener('click', function () {
+    if (!yearEl.value) { msg('Please select Make, Model and Year.'); return; }
+    // Save to garage
+    try {
+      var makeId   = makeEl.value;
+      var makeName = makeEl.options[makeEl.selectedIndex].text;
+      var modId    = modelEl.value;
+      var modName  = modelEl.options[modelEl.selectedIndex].text;
+      var yr       = Number(yearEl.value) || yearEl.value;
+      var vehicle  = {
+        id:    makeId + '|' + modId + '|' + yr,
+        make:  { id: makeId,  name: makeName },
+        model: { id: modId,   name: modName },
+        year:  yr
+      };
+      var g = JSON.parse(localStorage.getItem(GARAGE_KEY) || '{"v":1,"vehicles":[],"active":null}');
+      g.vehicles = g.vehicles.filter(function (v) { return v.id !== vehicle.id; });
+      g.vehicles.unshift(vehicle);
+      g.vehicles = g.vehicles.slice(0, 5);
+      g.active = vehicle.id;
+      localStorage.setItem(GARAGE_KEY, JSON.stringify(g));
+      updateBadge();
+    } catch (e) {}
+    window.location.href = RESULTS_PATH + '?make=' + encodeURIComponent(makeEl.value) + '&model=' + encodeURIComponent(modelEl.value) + '&year=' + encodeURIComponent(yearEl.value);
+  });
+
+  // Garage badge
+  function updateBadge() {
+    if (!garageCount) return;
+    try {
+      var g = JSON.parse(localStorage.getItem(GARAGE_KEY) || 'null');
+      var n = (g && g.vehicles) ? g.vehicles.length : 0;
+      garageCount.textContent = n;
+      garageCount.style.display = n ? '' : 'none';
+    } catch (e) { garageCount.style.display = 'none'; }
+  }
+  updateBadge();
+  window.addEventListener('storage', function (e) { if (e.key === GARAGE_KEY) updateBadge(); });
+  document.addEventListener('bitsy:garage', updateBadge);
+
+  if (garageBtn) {
+    garageBtn.addEventListener('click', function () {
+      if (window.BitsyAuto) window.BitsyAuto.openGarage();
+    });
+  }
+})();
+</script>
