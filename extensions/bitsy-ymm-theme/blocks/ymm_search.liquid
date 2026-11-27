@@ -1,13 +1,184 @@
 {% schema %}
 {
-  "name": "YMM Search",
+  "name": "YMM Search Bar",
   "target": "section",
   "settings": [
     {
+      "type": "header",
+      "content": "Layout & behaviour"
+    },
+    {
+      "type": "select",
+      "id": "bar_layout",
+      "label": "Bar layout",
+      "options": [
+        { "value": "row",   "label": "Horizontal row" },
+        { "value": "col",   "label": "Stacked column" },
+        { "value": "grid",  "label": "2-column grid" }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full-width bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_advance",
+      "label": "Auto-advance to next dropdown after selection",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "prefill",
+      "label": "Pre-fill dropdowns from active garage vehicle",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "Heading text",
       "default": "Find Parts For Your Vehicle"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show heading",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left",   "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right",  "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Dropdown labels"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_labels",
+      "label": "Show labels above dropdowns",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "label_make",
+      "label": "Make label",
+      "default": "Make"
+    },
+    {
+      "type": "text",
+      "id": "label_model",
+      "label": "Model label",
+      "default": "Model"
+    },
+    {
+      "type": "text",
+      "id": "label_year",
+      "label": "Year label",
+      "default": "Year"
+    },
+    {
+      "type": "text",
+      "id": "ph_make",
+      "label": "Make placeholder",
+      "default": "Select Make"
+    },
+    {
+      "type": "text",
+      "id": "ph_model",
+      "label": "Model placeholder",
+      "default": "Select Model"
+    },
+    {
+      "type": "text",
+      "id": "ph_year",
+      "label": "Year placeholder",
+      "default": "Select Year"
+    },
+    {
+      "type": "header",
+      "content": "Search button"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button label",
+      "default": "Find Parts"
+    },
+    {
+      "type": "checkbox",
+      "id": "btn_icon",
+      "label": "Show search icon on button",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "btn_width",
+      "label": "Button width (desktop)",
+      "options": [
+        { "value": "auto", "label": "Auto" },
+        { "value": "full", "label": "Full width of column" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "btn_width_m",
+      "label": "Button width (mobile)",
+      "options": [
+        { "value": "auto", "label": "Auto" },
+        { "value": "full", "label": "Full width" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "header",
+      "content": "My Garage"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_garage",
+      "label": "Show My Garage button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "garage_label",
+      "label": "Garage button label",
+      "default": "My Garage"
+    },
+    {
+      "type": "range",
+      "id": "garage_max",
+      "label": "Max saved vehicles",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "garage_auto_apply",
+      "label": "Auto-search when switching garage vehicle",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors — Bar"
     },
     {
       "type": "color",
@@ -17,69 +188,209 @@
     },
     {
       "type": "color",
+      "id": "bar_border",
+      "label": "Bar border (bottom)",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
       "id": "heading_color",
-      "label": "Heading text color",
+      "label": "Heading color",
       "default": "#ffffff"
     },
     {
       "type": "color",
-      "id": "dropdown_bg",
-      "label": "Dropdown background",
-      "default": "#2d2d2d"
+      "id": "label_color",
+      "label": "Dropdown label color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "header",
+      "content": "Colors — Dropdowns"
     },
     {
       "type": "color",
-      "id": "dropdown_border",
+      "id": "sel_bg",
+      "label": "Dropdown background",
+      "default": "#2a2a2a"
+    },
+    {
+      "type": "color",
+      "id": "sel_border",
       "label": "Dropdown border",
       "default": "#444444"
     },
     {
       "type": "color",
-      "id": "dropdown_text",
+      "id": "sel_text",
       "label": "Dropdown text",
       "default": "#ffffff"
     },
     {
       "type": "color",
+      "id": "sel_focus_border",
+      "label": "Dropdown focus border",
+      "default": "#e63e2f"
+    },
+    {
+      "type": "header",
+      "content": "Colors — Search button"
+    },
+    {
+      "type": "color",
       "id": "btn_bg",
-      "label": "Button color",
-      "default": "#c0392b"
+      "label": "Button background",
+      "default": "#e63e2f"
     },
     {
       "type": "color",
       "id": "btn_text",
-      "label": "Button text color",
+      "label": "Button text",
       "default": "#ffffff"
     },
     {
-      "type": "text",
-      "id": "btn_label",
-      "label": "Button label",
-      "default": "Find Parts"
+      "type": "color",
+      "id": "btn_hover_bg",
+      "label": "Button hover background",
+      "default": "#c0392b"
+    },
+    {
+      "type": "header",
+      "content": "Colors — Garage button"
+    },
+    {
+      "type": "color",
+      "id": "garage_btn_bg",
+      "label": "Garage button background",
+      "default": "#2a2a2a"
+    },
+    {
+      "type": "color",
+      "id": "garage_btn_border",
+      "label": "Garage button border",
+      "default": "#555555"
+    },
+    {
+      "type": "color",
+      "id": "garage_btn_text",
+      "label": "Garage button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "garage_btn_hover",
+      "label": "Garage button hover background",
+      "default": "#3a3a3a"
+    },
+    {
+      "type": "color",
+      "id": "badge_bg",
+      "label": "Vehicle count badge background",
+      "default": "#e63e2f"
+    },
+    {
+      "type": "color",
+      "id": "badge_text",
+      "label": "Vehicle count badge text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Colors — Garage modal"
+    },
+    {
+      "type": "color",
+      "id": "modal_bg",
+      "label": "Modal background",
+      "default": "#1e1e1e"
+    },
+    {
+      "type": "color",
+      "id": "modal_border",
+      "label": "Modal border",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "modal_title_color",
+      "label": "Modal title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "modal_text",
+      "label": "Modal body text",
+      "default": "#cccccc"
+    },
+    {
+      "type": "color",
+      "id": "vehicle_card_bg",
+      "label": "Vehicle card background",
+      "default": "#2a2a2a"
+    },
+    {
+      "type": "color",
+      "id": "vehicle_card_border",
+      "label": "Vehicle card border",
+      "default": "#3a3a3a"
+    },
+    {
+      "type": "color",
+      "id": "vehicle_card_active_border",
+      "label": "Active vehicle card border",
+      "default": "#e63e2f"
+    },
+    {
+      "type": "color",
+      "id": "vehicle_name_color",
+      "label": "Vehicle name color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "select_btn_bg",
+      "label": "Select button background",
+      "default": "#e63e2f"
+    },
+    {
+      "type": "color",
+      "id": "select_btn_text",
+      "label": "Select button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "remove_btn_color",
+      "label": "Remove button color",
+      "default": "#888888"
+    },
+    {
+      "type": "header",
+      "content": "Sizing & spacing"
     },
     {
       "type": "range",
       "id": "bar_padding_v",
-      "label": "Bar padding (vertical, px)",
-      "min": 6,
-      "max": 32,
+      "label": "Bar vertical padding (px)",
+      "min": 8,
+      "max": 40,
       "step": 2,
-      "default": 14,
+      "default": 16,
       "unit": "px"
     },
     {
       "type": "range",
       "id": "bar_padding_h",
-      "label": "Bar padding (horizontal, px)",
-      "min": 8,
-      "max": 80,
+      "label": "Bar horizontal padding (px)",
+      "min": 0,
+      "max": 60,
       "step": 4,
-      "default": 24,
+      "default": 20,
       "unit": "px"
     },
     {
       "type": "range",
-      "id": "dropdown_height",
+      "id": "sel_height",
       "label": "Dropdown height (px)",
       "min": 32,
       "max": 60,
@@ -89,12 +400,12 @@
     },
     {
       "type": "range",
-      "id": "dropdown_radius",
+      "id": "sel_radius",
       "label": "Dropdown corner radius (px)",
       "min": 0,
-      "max": 24,
-      "step": 2,
-      "default": 6,
+      "max": 16,
+      "step": 1,
+      "default": 4,
       "unit": "px"
     },
     {
@@ -103,353 +414,537 @@
       "label": "Button corner radius (px)",
       "min": 0,
       "max": 24,
-      "step": 2,
-      "default": 6,
+      "step": 1,
+      "default": 4,
       "unit": "px"
     },
     {
       "type": "range",
       "id": "font_size",
       "label": "Font size (px)",
-      "min": 11,
+      "min": 12,
       "max": 18,
       "step": 1,
       "default": 14,
       "unit": "px"
     },
     {
-      "type": "checkbox",
-      "id": "auto_advance",
-      "label": "Auto-advance to next dropdown",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "prefill",
-      "label": "Pre-fill from active garage vehicle",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_garage",
-      "label": "Show My Garage button",
-      "default": true
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between elements (px)",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "default": 10,
+      "unit": "px"
     }
   ]
 }
 {% endschema %}
 
-{%- render 'bitsy-config' -%}
+{%- assign s = block.settings -%}
 
 <style>
-  .emd-ymm-bar {
+  .ys-bar {
     display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: {{ block.settings.bar_padding_v }}px {{ block.settings.bar_padding_h }}px;
-    background: {{ block.settings.bar_bg }};
+    flex-direction: column;
+    background: {{ s.bar_bg }};
+    border-bottom: 2px solid {{ s.bar_border }};
+    padding: {{ s.bar_padding_v }}px {{ s.bar_padding_h }}px;
+    font-size: {{ s.font_size }}px;
+    font-family: inherit;
+    box-sizing: border-box;
+    {%- if s.full_width -%}width:100%;{%- endif -%}
+  }
+  .ys-heading {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: {{ s.heading_color }};
+    margin: 0 0 12px;
+    text-align: {{ s.heading_align }};
+  }
+  .ys-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: {{ s.gap }}px;
+    {%- if s.bar_layout == 'col' -%}flex-direction:column;align-items:stretch;{%- endif -%}
+    {%- if s.bar_layout == 'grid' -%}display:grid;grid-template-columns:1fr 1fr;{%- endif -%}
+  }
+  .ys-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 120px;
+  }
+  .ys-label {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: {{ s.label_color }};
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    {%- unless s.show_labels -%}display:none;{%- endunless -%}
+  }
+  .ys-select {
+    height: {{ s.sel_height }}px;
+    padding: 0 32px 0 12px;
+    background: {{ s.sel_bg }};
+    border: 1px solid {{ s.sel_border }};
+    border-radius: {{ s.sel_radius }}px;
+    color: {{ s.sel_text }};
+    font-size: 1em;
+    font-family: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    cursor: pointer;
+    transition: border-color 0.15s, opacity 0.15s;
     width: 100%;
     box-sizing: border-box;
   }
-  .emd-ymm-bar__label {
-    font-size: {{ block.settings.font_size }}px;
-    font-weight: 700;
-    color: {{ block.settings.heading_color }};
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .emd-ymm-bar__fields {
-    display: flex;
-    gap: 0.5rem;
-    flex: 1;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .emd-ymm-bar__select {
-    flex: 1;
-    min-width: 120px;
-    height: {{ block.settings.dropdown_height }}px;
-    padding: 0 2.2rem 0 0.85rem;
-    background-color: {{ block.settings.dropdown_bg }};
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.65rem center;
-    border: 1px solid {{ block.settings.dropdown_border }};
-    border-radius: {{ block.settings.dropdown_radius }}px;
-    color: {{ block.settings.dropdown_text }};
-    font-size: {{ block.settings.font_size }}px;
-    appearance: none;
-    -webkit-appearance: none;
-    cursor: pointer;
-    outline: none;
-    transition: border-color 0.15s;
-  }
-  .emd-ymm-bar__select:focus {
-    border-color: {{ block.settings.btn_bg }};
-  }
-  .emd-ymm-bar__select:disabled {
-    opacity: 0.38;
-    cursor: not-allowed;
-  }
-  .emd-ymm-bar__select option {
-    background: {{ block.settings.dropdown_bg }};
-    color: {{ block.settings.dropdown_text }};
-  }
-  .emd-ymm-bar__btn {
-    height: {{ block.settings.dropdown_height }}px;
-    padding: 0 1.4rem;
-    background: {{ block.settings.btn_bg }};
-    color: {{ block.settings.btn_text }};
-    border: none;
-    border-radius: {{ block.settings.btn_radius }}px;
-    font-size: {{ block.settings.font_size }}px;
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: opacity 0.15s;
-  }
-  .emd-ymm-bar__btn:hover { opacity: 0.88; }
-  .emd-ymm-bar__btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .emd-ymm-bar__garage {
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0 0.25rem;
-    color: {{ block.settings.heading_color }};
+  .ys-select:disabled { opacity: 0.45; cursor: not-allowed; }
+  .ys-select:focus { outline: none; border-color: {{ s.sel_focus_border }}; }
+  .ys-select option { background: #222; color: #fff; }
+  .ys-actions {
     display: flex;
     align-items: center;
-    gap: 0.35rem;
-    font-size: {{ block.settings.font_size }}px;
+    gap: 8px;
     flex-shrink: 0;
-    position: relative;
   }
-  .emd-ymm-bar__garage-count {
-    position: absolute;
-    top: -6px;
-    right: -8px;
-    background: {{ block.settings.btn_bg }};
-    color: {{ block.settings.btn_text }};
-    font-size: 10px;
-    font-weight: 700;
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    display: flex;
+  .ys-btn {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-  }
-  .emd-ymm-bar__msg {
-    font-size: 0.8rem;
-    color: #f87171;
+    gap: 6px;
+    height: {{ s.sel_height }}px;
+    padding: 0 20px;
+    background: {{ s.btn_bg }};
+    color: {{ s.btn_text }};
+    border: none;
+    border-radius: {{ s.btn_radius }}px;
+    font-size: 1em;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
     white-space: nowrap;
+    transition: background 0.15s;
+    {%- if s.btn_width == 'full' -%}width:100%;{%- endif -%}
   }
-  @media (max-width: 768px) {
-    .emd-ymm-bar {
-      flex-wrap: wrap;
-      padding: 0.85rem 1rem;
-    }
-    .emd-ymm-bar__label { width: 100%; }
-    .emd-ymm-bar__fields { width: 100%; }
-    .emd-ymm-bar__select { flex: 1 1 calc(50% - 0.25rem); min-width: 0; }
-    .emd-ymm-bar__btn { width: 100%; }
+  .ys-btn:hover { background: {{ s.btn_hover_bg }}; }
+  .ys-garage-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: {{ s.sel_height }}px;
+    padding: 0 14px;
+    background: {{ s.garage_btn_bg }};
+    color: {{ s.garage_btn_text }};
+    border: 1px solid {{ s.garage_btn_border }};
+    border-radius: {{ s.btn_radius }}px;
+    font-size: 0.9em;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .ys-garage-btn:hover { background: {{ s.garage_btn_hover }}; }
+  .ys-badge {
+    position: absolute; top: -6px; right: -6px;
+    min-width: 18px; height: 18px;
+    background: {{ s.badge_bg }};
+    color: {{ s.badge_text }};
+    font-size: 0.7em; font-weight: 800;
+    border-radius: 10px; padding: 0 4px;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+  }
+  .ys-badge[hidden] { display: none; }
+  .ys-msg { font-size: 0.82em; color: #f87171; margin: 6px 0 0; display: none; }
+  .ys-msg.ys-visible { display: block; }
+
+  /* Garage modal */
+  .ys-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.65); z-index: 9000;
+    align-items: flex-start; justify-content: flex-end;
+  }
+  .ys-overlay.ys-open { display: flex; }
+  .ys-modal {
+    width: 360px; max-width: 100vw;
+    max-height: 100vh; overflow-y: auto;
+    background: {{ s.modal_bg }};
+    border-left: 1px solid {{ s.modal_border }};
+    padding: 24px 20px; box-sizing: border-box;
+    font-size: {{ s.font_size }}px;
+    animation: ys-slide-in 0.22s ease;
+  }
+  @keyframes ys-slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  .ys-modal__header {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;
+  }
+  .ys-modal__title {
+    font-size: 1.1em; font-weight: 800; color: {{ s.modal_title_color }};
+    text-transform: uppercase; letter-spacing: 0.06em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ys-modal__close {
+    background: none; border: none; cursor: pointer;
+    color: {{ s.modal_text }}; padding: 4px;
+    display: flex; align-items: center; justify-content: center; transition: color 0.1s;
+  }
+  .ys-modal__close:hover { color: #fff; }
+  .ys-modal__add-btn {
+    width: 100%; padding: 10px;
+    background: {{ s.btn_bg }}; color: {{ s.btn_text }};
+    border: none; border-radius: {{ s.btn_radius }}px;
+    font-size: 0.9em; font-weight: 700; font-family: inherit; cursor: pointer;
+    margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background 0.15s;
+  }
+  .ys-modal__add-btn:hover { background: {{ s.btn_hover_bg }}; }
+  .ys-modal__add-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .ys-garage-list { display: flex; flex-direction: column; gap: 10px; }
+  .ys-vehicle-card {
+    background: {{ s.vehicle_card_bg }};
+    border: 2px solid {{ s.vehicle_card_border }};
+    border-radius: 8px; padding: 12px 14px;
+    display: flex; align-items: center; gap: 10px; transition: border-color 0.15s;
+  }
+  .ys-vehicle-card.ys-active, .ys-vehicle-card:hover { border-color: {{ s.vehicle_card_active_border }}; }
+  .ys-vehicle-card__icon { color: {{ s.vehicle_card_active_border }}; flex-shrink: 0; }
+  .ys-vehicle-card__info { flex: 1; min-width: 0; }
+  .ys-vehicle-card__name {
+    font-size: 0.95em; font-weight: 700; color: {{ s.vehicle_name_color }};
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ys-vehicle-card__tag {
+    display: inline-block; font-size: 0.68em; font-weight: 700;
+    background: {{ s.select_btn_bg }}; color: {{ s.select_btn_text }};
+    border-radius: 3px; padding: 1px 6px;
+    text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px;
+  }
+  .ys-vehicle-card__actions { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+  .ys-vehicle-card__select {
+    font-size: 0.75em; font-weight: 700;
+    background: {{ s.select_btn_bg }}; color: {{ s.select_btn_text }};
+    border: none; border-radius: 3px; padding: 4px 10px;
+    cursor: pointer; font-family: inherit; white-space: nowrap; transition: opacity 0.15s;
+  }
+  .ys-vehicle-card__select:hover { opacity: 0.85; }
+  .ys-vehicle-card__remove {
+    font-size: 0.75em; color: {{ s.remove_btn_color }};
+    background: none; border: none; cursor: pointer;
+    font-family: inherit; text-decoration: underline; padding: 0; transition: color 0.1s;
+  }
+  .ys-vehicle-card__remove:hover { color: #ef4444; }
+  .ys-garage-empty {
+    text-align: center; padding: 32px 16px;
+    color: {{ s.modal_text }}; font-size: 0.9em; line-height: 1.6;
+  }
+  .ys-garage-empty svg { opacity: 0.3; display: block; margin: 0 auto 10px; }
+  .ys-garage-limit {
+    font-size: 0.78em; color: {{ s.modal_text }};
+    text-align: center; margin-top: 12px; opacity: 0.7;
+  }
+  @media (max-width: 700px) {
+    .ys-form { flex-direction: column; align-items: stretch; }
+    .ys-field { min-width: unset; }
+    .ys-actions { flex-wrap: wrap; }
+    .ys-modal { width: 100vw; border-left: none; border-top: 1px solid {{ s.modal_border }}; }
   }
 </style>
 
-<div class="emd-ymm-bar" id="emd-ymm-bar">
-  <span class="emd-ymm-bar__label">{{ block.settings.heading }}</span>
-  <div class="emd-ymm-bar__fields">
-    <select class="emd-ymm-bar__select" id="emd-make">
-      <option value="">Select Make</option>
-    </select>
-    <select class="emd-ymm-bar__select" id="emd-model" disabled>
-      <option value="">Select Model</option>
-    </select>
-    <select class="emd-ymm-bar__select" id="emd-year" disabled>
-      <option value="">Select Year</option>
-    </select>
+<div class="ys-overlay" id="ys-overlay" role="dialog" aria-modal="true" aria-label="My Garage">
+  <div class="ys-modal" id="ys-modal">
+    <div class="ys-modal__header">
+      <div class="ys-modal__title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        {{ s.garage_label | default: 'My Garage' }}
+      </div>
+      <button class="ys-modal__close" id="ys-modal-close" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <button class="ys-modal__add-btn" id="ys-add-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Current Vehicle
+    </button>
+    <div class="ys-garage-list" id="ys-garage-list"></div>
+    <div class="ys-garage-limit" id="ys-garage-limit" hidden></div>
   </div>
-  <button class="emd-ymm-bar__btn" id="emd-find-btn" disabled>
-    {{ block.settings.btn_label }}
-  </button>
-  {%- if block.settings.show_garage -%}
-  <button class="emd-ymm-bar__garage" id="emd-garage-btn" title="My Garage" aria-label="My Garage">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
-      <path d="M7 21v-6h10v6"/><path d="M7 18h10"/>
-    </svg>
-    <span class="emd-ymm-bar__garage-count" id="emd-garage-count" style="display:none">0</span>
-  </button>
+</div>
+
+<div class="ys-bar">
+  {%- if s.show_heading and s.heading != blank -%}
+    <div class="ys-heading">{{ s.heading }}</div>
   {%- endif -%}
-  <span class="emd-ymm-bar__msg" id="emd-ymm-msg" style="display:none"></span>
+  <form class="ys-form" id="ys-form" novalidate>
+    <label class="ys-field">
+      {%- if s.show_labels -%}<span class="ys-label">{{ s.label_make }}</span>{%- endif -%}
+      <select class="ys-select" id="ys-make" data-level="make">
+        <option value="">{{ s.ph_make }}</option>
+      </select>
+    </label>
+    <label class="ys-field">
+      {%- if s.show_labels -%}<span class="ys-label">{{ s.label_model }}</span>{%- endif -%}
+      <select class="ys-select" id="ys-model" data-level="model" disabled>
+        <option value="">{{ s.ph_model }}</option>
+      </select>
+    </label>
+    <label class="ys-field">
+      {%- if s.show_labels -%}<span class="ys-label">{{ s.label_year }}</span>{%- endif -%}
+      <select class="ys-select" id="ys-year" data-level="year" disabled>
+        <option value="">{{ s.ph_year }}</option>
+      </select>
+    </label>
+    <div class="ys-actions">
+      <button type="submit" class="ys-btn">
+        {%- if s.btn_icon -%}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        {%- endif -%}
+        {{ s.btn_label | default: 'Find Parts' }}
+      </button>
+      {%- if s.show_garage -%}
+      <button type="button" class="ys-garage-btn" id="ys-garage-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        {{ s.garage_label | default: 'My Garage' }}
+        <span class="ys-badge" id="ys-badge" hidden>0</span>
+      </button>
+      {%- endif -%}
+    </div>
+  </form>
+  <p class="ys-msg" id="ys-msg" role="status"></p>
 </div>
 
 <script>
 (function () {
-  var SUPABASE_URL = 'https://mpvhnycxwntslepogfuc.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_shCSxRk-MJJDWblwk9IJwQ_iCwrl3CT';
-  var RESULTS_PATH = '/pages/ymm-results';
-  var GARAGE_KEY   = 'bitsy:garage';
-  var AUTO_ADVANCE = {{ block.settings.auto_advance | json }};
-  var PREFILL      = {{ block.settings.prefill | json }};
+  var SB_URL     = 'https://mpvhnycxwntslepogfuc.supabase.co';
+  var SB_KEY     = 'sb_publishable_shCSxRk-MJJDWblwk9IJwQ_iCwrl3CT';
+  var GARAGE_KEY = 'bitsy:garage';
+  var GARAGE_MAX = {{ s.garage_max | default: 5 }};
+  var AUTO_ADV   = {{ s.auto_advance | json }};
+  var PREFILL    = {{ s.prefill | json }};
+  var AUTO_APPLY = {{ s.garage_auto_apply | json }};
+  var PH_MAKE    = {{ s.ph_make  | default: 'Select Make'  | json }};
+  var PH_MODEL   = {{ s.ph_model | default: 'Select Model' | json }};
+  var PH_YEAR    = {{ s.ph_year  | default: 'Select Year'  | json }};
+  var RESULTS    = '/pages/ymm-results';
 
-  var makeEl  = document.getElementById('emd-make');
-  var modelEl = document.getElementById('emd-model');
-  var yearEl  = document.getElementById('emd-year');
-  var btn     = document.getElementById('emd-find-btn');
-  var msgEl   = document.getElementById('emd-ymm-msg');
-  var garageBtn   = document.getElementById('emd-garage-btn');
-  var garageCount = document.getElementById('emd-garage-count');
+  function $(id) { return document.getElementById(id); }
 
-  function sbFetch(path) {
-    return fetch(SUPABASE_URL + '/rest/v1/' + path, {
-      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
-    }).then(function (r) { return r.json(); });
+  /* ── Supabase fetch ── */
+  function sbGet(table, params) {
+    var hdrs = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, Accept: 'application/json' };
+    var qs   = Object.keys(params || {}).map(function(k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
+    return fetch(SB_URL + '/rest/v1/' + table + (qs ? '?' + qs : ''), { headers: hdrs }).then(function(r) { return r.json(); });
   }
 
-  function populate(el, rows, valKey, labelKey, placeholder) {
-    el.innerHTML = '<option value="">' + placeholder + '</option>';
-    rows.forEach(function (r) {
+  /* ── Garage helpers ── */
+  function readGarage() {
+    try { var d = JSON.parse(localStorage.getItem(GARAGE_KEY) || 'null'); return d || { v:1, vehicles:[], active:null }; }
+    catch(e) { return { v:1, vehicles:[], active:null }; }
+  }
+  function saveGarage(g) { try { localStorage.setItem(GARAGE_KEY, JSON.stringify(g)); } catch(e) {} }
+  function gid(make, model, year) { return make + '|' + model + '|' + year; }
+
+  /* ── Select helpers ── */
+  var selMake  = $('ys-make');
+  var selModel = $('ys-model');
+  var selYear  = $('ys-year');
+  var msgEl    = $('ys-msg');
+
+  function showMsg(t) { msgEl.textContent = t; msgEl.classList.toggle('ys-visible', !!t); }
+
+  function fill(sel, items, ph) {
+    sel.innerHTML = '<option value="">' + ph + '</option>';
+    items.forEach(function(it) {
       var o = document.createElement('option');
-      o.value = r[valKey]; o.textContent = r[labelKey] || r[valKey];
-      el.appendChild(o);
+      o.value = it.name || it; o.textContent = it.name || it;
+      if (it.id) o.dataset.id = it.id;
+      sel.appendChild(o);
     });
-    el.disabled = false;
   }
 
-  function msg(text) {
-    if (!msgEl) return;
-    msgEl.textContent = text || '';
-    msgEl.style.display = text ? '' : 'none';
+  function resetFrom(lvl) {
+    if (lvl <= 1) { selModel.innerHTML = '<option value="">' + PH_MODEL + '</option>'; selModel.disabled = true; }
+    if (lvl <= 2) { selYear.innerHTML  = '<option value="">' + PH_YEAR  + '</option>'; selYear.disabled  = true; }
   }
 
-  function checkReady() {
-    btn.disabled = !yearEl.value;
+  function setOpt(sel, val) {
+    for (var i = 0; i < sel.options.length; i++) if (String(sel.options[i].value) === String(val)) { sel.value = val; return true; }
+    return false;
   }
 
-  // Load makes on first hover / focus
-  var makesLoaded = false;
-  function ensureMakes() {
-    if (makesLoaded) return;
-    makesLoaded = true;
-    sbFetch('distinct_makes?select=make&order=make.asc').then(function (rows) {
-      populate(makeEl, rows, 'make', 'make', 'Select Make');
-      // Prefill from garage
-      if (PREFILL) {
-        try {
-          var g = JSON.parse(localStorage.getItem(GARAGE_KEY) || 'null');
-          if (g && g.active && g.vehicles) {
-            var v = g.vehicles.filter(function (x) { return x.id === g.active; })[0];
-            if (v && v.make) {
-              makeEl.value = v.make.id || v.make.name || '';
-              if (makeEl.value) makeEl.dispatchEvent(new Event('change'));
-              // year + model filled by cascading change events
-              if (v.model) modelEl._prefillModel = v.model.id || v.model.name;
-              if (v.year)  yearEl._prefillYear  = String(v.year);
-            }
-          }
-        } catch (e) {}
-      }
-    }).catch(function () { msg('Could not load makes.'); makesLoaded = false; });
+  /* ── Cascades ── */
+  function loadMakes() {
+    sbGet('distinct_makes', { select: 'make_id,make_name', order: 'make_name.asc' })
+      .then(function(r) {
+        fill(selMake, (r || []).map(function(x) { return { id: x.make_id, name: x.make_name }; }), PH_MAKE);
+        if (PREFILL) prefill();
+      }).catch(function(){});
+  }
+  function loadModels(mkId) {
+    selModel.disabled = true; selModel.innerHTML = '<option value="">Loading…</option>';
+    sbGet('distinct_models', { make_id: 'eq.' + mkId, select: 'model_id,model_name', order: 'model_name.asc' })
+      .then(function(r) {
+        fill(selModel, (r || []).map(function(x) { return { id: x.model_id, name: x.model_name }; }), PH_MODEL);
+        selModel.disabled = false;
+      }).catch(function() { selModel.innerHTML = '<option value="">' + PH_MODEL + '</option>'; selModel.disabled = false; });
+  }
+  function loadYears(mkId, mdId) {
+    selYear.disabled = true; selYear.innerHTML = '<option value="">Loading…</option>';
+    sbGet('distinct_years', { make_id: 'eq.' + mkId, model_id: 'eq.' + mdId, select: 'year', order: 'year.desc' })
+      .then(function(r) {
+        fill(selYear, (r || []).map(function(x) { return String(x.year); }), PH_YEAR);
+        selYear.disabled = false;
+      }).catch(function() { selYear.innerHTML = '<option value="">' + PH_YEAR + '</option>'; selYear.disabled = false; });
   }
 
-  ['pointerenter','focus','pointerdown','touchstart'].forEach(function (ev) {
-    makeEl.addEventListener(ev, ensureMakes, { passive: true });
+  selMake.addEventListener('change', function() {
+    resetFrom(1); if (!selMake.value) return;
+    var o = selMake.options[selMake.selectedIndex];
+    loadModels(o.dataset.id || o.value);
+    if (AUTO_ADV) selModel.focus();
+  });
+  selModel.addEventListener('change', function() {
+    resetFrom(2); if (!selMake.value || !selModel.value) return;
+    var mk = selMake.options[selMake.selectedIndex];
+    var md = selModel.options[selModel.selectedIndex];
+    loadYears(mk.dataset.id || mk.value, md.dataset.id || md.value);
+    if (AUTO_ADV) selYear.focus();
+  });
+  selYear.addEventListener('change', function() {
+    if (AUTO_ADV && selYear.value && $('ys-form').requestSubmit) $('ys-form').requestSubmit();
   });
 
-  makeEl.addEventListener('change', function () {
-    msg('');
-    modelEl.innerHTML = '<option value="">Select Model</option>';
-    modelEl.disabled = true;
-    yearEl.innerHTML  = '<option value="">Select Year</option>';
-    yearEl.disabled = true;
-    btn.disabled = true;
-    if (!makeEl.value) return;
-    modelEl.innerHTML = '<option value="">Loading…</option>';
-    sbFetch('distinct_models?select=model&make=eq.' + encodeURIComponent(makeEl.value) + '&order=model.asc')
-      .then(function (rows) {
-        populate(modelEl, rows, 'model', 'model', 'Select Model');
-        // prefill
-        if (modelEl._prefillModel) {
-          modelEl.value = modelEl._prefillModel;
-          delete modelEl._prefillModel;
-          if (modelEl.value) {
-            if (AUTO_ADVANCE) modelEl.focus();
-            modelEl.dispatchEvent(new Event('change'));
-          }
-        } else if (AUTO_ADVANCE) modelEl.focus();
-      }).catch(function () { msg('Could not load models.'); });
+  /* ── Submit ── */
+  $('ys-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var make = selMake.value, model = selModel.value, year = selYear.value;
+    if (!make || !model || !year) { showMsg('Please select Make, Model and Year.'); return; }
+    showMsg('');
+    var g = readGarage(), id = gid(make, model, year);
+    if (!g.vehicles.find(function(v) { return v.id === id; })) {
+      if (g.vehicles.length >= GARAGE_MAX) g.vehicles.shift();
+      var mk = selMake.options[selMake.selectedIndex], md = selModel.options[selModel.selectedIndex];
+      g.vehicles.push({ id: id, make: { id: mk.dataset.id || make, name: make }, model: { id: md.dataset.id || model, name: model }, year: Number(year) });
+    }
+    g.active = id; saveGarage(g); updateBadge();
+    window.location.href = RESULTS + '?make=' + encodeURIComponent(make) + '&model=' + encodeURIComponent(model) + '&year=' + encodeURIComponent(year);
   });
 
-  modelEl.addEventListener('change', function () {
-    msg('');
-    yearEl.innerHTML = '<option value="">Select Year</option>';
-    yearEl.disabled = true;
-    btn.disabled = true;
-    if (!modelEl.value) return;
-    yearEl.innerHTML = '<option value="">Loading…</option>';
-    sbFetch('distinct_years?select=year&make=eq.' + encodeURIComponent(makeEl.value) + '&model=eq.' + encodeURIComponent(modelEl.value) + '&order=year.desc')
-      .then(function (rows) {
-        populate(yearEl, rows, 'year', 'year', 'Select Year');
-        // prefill
-        if (yearEl._prefillYear) {
-          yearEl.value = yearEl._prefillYear;
-          delete yearEl._prefillYear;
-          checkReady();
-          if (AUTO_ADVANCE && yearEl.value) btn.focus();
-        } else {
-          checkReady();
-          if (AUTO_ADVANCE) yearEl.focus();
-        }
-      }).catch(function () { msg('Could not load years.'); });
-  });
+  /* ── Prefill from garage ── */
+  function prefill() {
+    var g = readGarage(); if (!g.active) return;
+    var v = g.vehicles.find(function(x) { return x.id === g.active; }); if (!v) return;
+    if (!setOpt(selMake, v.make.name)) return;
+    var mk = selMake.options[selMake.selectedIndex];
+    loadModels(mk.dataset.id || v.make.id || v.make.name);
+    function tryModel() {
+      if (!setOpt(selModel, v.model.name)) { return setTimeout(tryModel, 80); }
+      selModel.disabled = false;
+      var md = selModel.options[selModel.selectedIndex];
+      loadYears(mk.dataset.id || v.make.id || v.make.name, md.dataset.id || v.model.id || v.model.name);
+      function tryYear() { if (!setOpt(selYear, String(v.year))) setTimeout(tryYear, 80); else selYear.disabled = false; }
+      setTimeout(tryYear, 300);
+    }
+    setTimeout(tryModel, 300);
+  }
 
-  yearEl.addEventListener('change', checkReady);
-
-  btn.addEventListener('click', function () {
-    if (!yearEl.value) { msg('Please select Make, Model and Year.'); return; }
-    // Save to garage
-    try {
-      var makeId   = makeEl.value;
-      var makeName = makeEl.options[makeEl.selectedIndex].text;
-      var modId    = modelEl.value;
-      var modName  = modelEl.options[modelEl.selectedIndex].text;
-      var yr       = Number(yearEl.value) || yearEl.value;
-      var vehicle  = {
-        id:    makeId + '|' + modId + '|' + yr,
-        make:  { id: makeId,  name: makeName },
-        model: { id: modId,   name: modName },
-        year:  yr
-      };
-      var g = JSON.parse(localStorage.getItem(GARAGE_KEY) || '{"v":1,"vehicles":[],"active":null}');
-      g.vehicles = g.vehicles.filter(function (v) { return v.id !== vehicle.id; });
-      g.vehicles.unshift(vehicle);
-      g.vehicles = g.vehicles.slice(0, 5);
-      g.active = vehicle.id;
-      localStorage.setItem(GARAGE_KEY, JSON.stringify(g));
-      updateBadge();
-    } catch (e) {}
-    window.location.href = RESULTS_PATH + '?make=' + encodeURIComponent(makeEl.value) + '&model=' + encodeURIComponent(modelEl.value) + '&year=' + encodeURIComponent(yearEl.value);
-  });
-
-  // Garage badge
+  /* ── Badge ── */
   function updateBadge() {
-    if (!garageCount) return;
-    try {
-      var g = JSON.parse(localStorage.getItem(GARAGE_KEY) || 'null');
-      var n = (g && g.vehicles) ? g.vehicles.length : 0;
-      garageCount.textContent = n;
-      garageCount.style.display = n ? '' : 'none';
-    } catch (e) { garageCount.style.display = 'none'; }
+    var b = $('ys-badge'); if (!b) return;
+    var n = readGarage().vehicles.length; b.textContent = n; b.hidden = !n;
   }
-  updateBadge();
-  window.addEventListener('storage', function (e) { if (e.key === GARAGE_KEY) updateBadge(); });
-  document.addEventListener('bitsy:garage', updateBadge);
 
-  if (garageBtn) {
-    garageBtn.addEventListener('click', function () {
-      if (window.BitsyAuto) window.BitsyAuto.openGarage();
+  /* ── Garage modal ── */
+  var overlay = $('ys-overlay');
+  function openGarage() { overlay.classList.add('ys-open'); renderList(); document.addEventListener('keydown', onEsc); }
+  function closeGarage() { overlay.classList.remove('ys-open'); document.removeEventListener('keydown', onEsc); }
+  function onEsc(e) { if (e.key === 'Escape') closeGarage(); }
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) closeGarage(); });
+  var gBtn = $('ys-garage-btn');
+  if (gBtn) gBtn.addEventListener('click', openGarage);
+  $('ys-modal-close').addEventListener('click', closeGarage);
+
+  function renderList() {
+    var g = readGarage(), list = $('ys-garage-list'), addBtn = $('ys-add-btn'), lim = $('ys-garage-limit');
+    if (!list) return;
+    if (addBtn) {
+      var canAdd = !!(selMake.value && selModel.value && selYear.value);
+      var alreadySaved = canAdd && g.vehicles.some(function(v) { return v.id === gid(selMake.value, selModel.value, selYear.value); });
+      addBtn.disabled = !canAdd || alreadySaved;
+      addBtn.innerHTML = (alreadySaved ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Already Saved' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Current Vehicle');
+    }
+    if (!g.vehicles.length) {
+      list.innerHTML = '<div class="ys-garage-empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>No vehicles saved yet.<br>Search above to add your first vehicle.</div>';
+      if (lim) lim.hidden = true; return;
+    }
+    list.innerHTML = '';
+    // Clone to avoid mutation issues
+    var vehicles = g.vehicles.slice().reverse(); // show newest first
+    vehicles.forEach(function(v) {
+      var isActive = v.id === g.active;
+      var card = document.createElement('div');
+      card.className = 'ys-vehicle-card' + (isActive ? ' ys-active' : '');
+      card.innerHTML =
+        '<div class="ys-vehicle-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="8" width="22" height="11" rx="2"/><path d="M5 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/><circle cx="7.5" cy="15.5" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/></svg></div>' +
+        '<div class="ys-vehicle-card__info">' +
+          '<div class="ys-vehicle-card__name">' + v.year + ' ' + v.make.name + ' ' + v.model.name + '</div>' +
+          (isActive ? '<span class="ys-vehicle-card__tag">Active</span>' : '') +
+        '</div>' +
+        '<div class="ys-vehicle-card__actions">' +
+          '<button class="ys-vehicle-card__select" data-vid="' + v.id + '" data-make="' + v.make.name + '" data-model="' + v.model.name + '" data-year="' + v.year + '">' + (isActive ? 'Find Parts' : 'Select') + '</button>' +
+          '<button class="ys-vehicle-card__remove" data-vid="' + v.id + '">Remove</button>' +
+        '</div>';
+      list.appendChild(card);
     });
+    list.addEventListener('click', function handler(e) {
+      var sel = e.target.closest('.ys-vehicle-card__select');
+      var rem = e.target.closest('.ys-vehicle-card__remove');
+      if (sel) {
+        var g2 = readGarage(); g2.active = sel.dataset.vid; saveGarage(g2); updateBadge();
+        closeGarage();
+        if (AUTO_APPLY) window.location.href = RESULTS + '?make=' + encodeURIComponent(sel.dataset.make) + '&model=' + encodeURIComponent(sel.dataset.model) + '&year=' + encodeURIComponent(sel.dataset.year);
+        else prefill();
+      }
+      if (rem) {
+        var g3 = readGarage();
+        g3.vehicles = g3.vehicles.filter(function(v) { return v.id !== rem.dataset.vid; });
+        if (g3.active === rem.dataset.vid) g3.active = g3.vehicles.length ? g3.vehicles[g3.vehicles.length-1].id : null;
+        saveGarage(g3); updateBadge(); renderList();
+        list.removeEventListener('click', handler);
+      }
+    });
+    if (lim) {
+      var full = g.vehicles.length >= GARAGE_MAX;
+      lim.hidden = !full;
+      lim.textContent = 'Garage is full (' + GARAGE_MAX + ' vehicles max). Remove one to add another.';
+    }
   }
+
+  /* ── Add button ── */
+  var addBtn2 = $('ys-add-btn');
+  if (addBtn2) addBtn2.addEventListener('click', function() {
+    var make = selMake.value, model = selModel.value, year = selYear.value;
+    if (!make || !model || !year) return;
+    var g = readGarage(), id = gid(make, model, year);
+    if (g.vehicles.some(function(v) { return v.id === id; })) return;
+    if (g.vehicles.length >= GARAGE_MAX) g.vehicles.shift();
+    var mk = selMake.options[selMake.selectedIndex], md = selModel.options[selModel.selectedIndex];
+    g.vehicles.push({ id: id, make: { id: mk.dataset.id || make, name: make }, model: { id: md.dataset.id || model, name: model }, year: Number(year) });
+    g.active = id; saveGarage(g); updateBadge(); renderList();
+  });
+
+  /* ── Boot ── */
+  updateBadge();
+  loadMakes();
 })();
 </script>

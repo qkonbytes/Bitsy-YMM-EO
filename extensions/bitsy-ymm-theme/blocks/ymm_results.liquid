@@ -1,503 +1,1211 @@
 {% schema %}
 {
-  "name": "YMM Results v2",
+  "name": "YMM Results",
   "target": "section",
   "settings": [
     {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "default_cols",
+      "label": "Default columns (desktop)",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "default_cols_mobile",
+      "label": "Default columns (mobile)",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "default_per_page",
+      "label": "Default products per page",
+      "options": [
+        { "value": "12", "label": "12" },
+        { "value": "24", "label": "24" },
+        { "value": "36", "label": "36" },
+        { "value": "48", "label": "48" }
+      ],
+      "default": "24"
+    },
+    {
+      "type": "checkbox",
+      "id": "allow_col_toggle",
+      "label": "Allow user to change columns",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "allow_per_page_toggle",
+      "label": "Allow user to change per-page count",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "Show sort dropdown",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Filters sidebar"
+    },
+    {
+      "type": "checkbox",
+      "id": "filter_type",
+      "label": "Show Product Type filter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "filter_stock",
+      "label": "Show In Stock filter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "filter_price",
+      "label": "Show Price range filter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "filter_vendor",
+      "label": "Show Vendor / Brand filter",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Product cards"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor / brand",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sku",
+      "label": "Show SKU",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock_badge",
+      "label": "Show stock badge",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_atc",
+      "label": "Show Add to Cart button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_fits_badge",
+      "label": "Show "Fits your vehicle" badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "atc_label",
+      "label": "Add to Cart button label",
+      "default": "Add to Cart"
+    },
+    {
+      "type": "text",
+      "id": "out_of_stock_label",
+      "label": "Out of stock label",
+      "default": "Out of Stock"
+    },
+    {
+      "type": "header",
+      "content": "Colors — Page & sidebar"
+    },
+    {
+      "type": "color",
+      "id": "page_bg",
+      "label": "Page background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "sidebar_bg",
+      "label": "Sidebar background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "sidebar_border",
+      "label": "Sidebar border",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "filter_heading_color",
+      "label": "Filter heading color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "filter_text_color",
+      "label": "Filter text color",
+      "default": "#333333"
+    },
+    {
       "type": "color",
       "id": "accent_color",
-      "label": "Accent Color",
+      "label": "Accent / checkbox color",
+      "default": "#c0392b"
+    },
+    {
+      "type": "header",
+      "content": "Colors — Toolbar"
+    },
+    {
+      "type": "color",
+      "id": "toolbar_bg",
+      "label": "Toolbar background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "toolbar_border",
+      "label": "Toolbar border",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "toolbar_text",
+      "label": "Toolbar text",
+      "default": "#333333"
+    },
+    {
+      "type": "header",
+      "content": "Colors — Product cards"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_border",
+      "label": "Card border",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card title color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "card_meta_color",
+      "label": "Card meta / SKU color",
+      "default": "#777777"
+    },
+    {
+      "type": "color",
+      "id": "card_price_color",
+      "label": "Price color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "in_stock_color",
+      "label": "In stock badge color",
+      "default": "#16a34a"
+    },
+    {
+      "type": "color",
+      "id": "out_stock_color",
+      "label": "Out of stock badge color",
+      "default": "#dc2626"
+    },
+    {
+      "type": "color",
+      "id": "fits_badge_bg",
+      "label": "Fits badge background",
       "default": "#e63e2f"
     },
     {
       "type": "color",
-      "id": "button_color",
-      "label": "Button Color",
+      "id": "fits_badge_color",
+      "label": "Fits badge text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Colors — Buttons"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Add to Cart button background",
       "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "Add to Cart button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_bg",
+      "label": "Add to Cart button hover",
+      "default": "#333333"
+    },
+    {
+      "type": "header",
+      "content": "Sizing & spacing"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius (px)",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Card gap (px)",
+      "min": 8,
+      "max": 32,
+      "step": 4,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Base font size (px)",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "sidebar_width",
+      "label": "Sidebar width (px)",
+      "min": 180,
+      "max": 320,
+      "step": 20,
+      "default": 240,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "No results message",
+      "default": "No parts found for this vehicle."
+    },
+    {
+      "type": "text",
+      "id": "loading_text",
+      "label": "Loading message",
+      "default": "Finding parts that fit your vehicle…"
+    },
+    {
+      "type": "text",
+      "id": "choose_vehicle_text",
+      "label": "No vehicle selected message",
+      "default": "Select your vehicle above to see matching parts."
     }
   ]
 }
 {% endschema %}
 
-<div class="bymm-wrap">
-
-  <div class="bymm-header">
-    <div class="bymm-header-left">
-      <span class="bymm-label">Results for</span>
-      <h1 class="bymm-title" id="bymm-title">Loading...</h1>
-    </div>
-    <div class="bymm-header-actions">
-      <div class="bymm-toggle-btns">
-        <button class="bymm-toggle-btn active" id="btn-fitment">Fitment Items</button>
-        <button class="bymm-toggle-btn" id="btn-universal">Universal Products</button>
-      </div>
-      <a href="/" class="bymm-change">Change vehicle</a>
-    </div>
-  </div>
-
-  <div id="bymm-loading" class="bymm-loading">
-    <div class="bymm-spinner"></div>
-    <p>Finding parts for your vehicle...</p>
-  </div>
-
-  <div class="bymm-product-area" id="bymm-layout" style="display:none;">
-    <div class="bymm-sort-bar">
-      <span class="bymm-count" id="bymm-count"></span>
-      <select class="bymm-sort-select" id="bymm-sort">
-        <option value="default">Sort: Featured</option>
-        <option value="price-asc">Price: Low to High</option>
-        <option value="price-desc">Price: High to Low</option>
-        <option value="title-asc">Name: A-Z</option>
-        <option value="title-desc">Name: Z-A</option>
-      </select>
-    </div>
-
-    <div id="bymm-grid" class="bymm-grid"></div>
-
-    <div id="bymm-empty" class="bymm-empty" style="display:none;">
-      <p>No parts found for your vehicle.</p>
-    </div>
-
-    <div id="bymm-show-more-wrap" style="display:none; text-align:center; margin-top:1.5rem;">
-      <button id="bymm-show-more" class="bymm-show-more-btn">
-        Show More <span id="bymm-remaining"></span>
-      </button>
-    </div>
-
-    <div id="bymm-universal-grid" class="bymm-grid" style="display:none;"></div>
-    <div id="bymm-universal-empty" class="bymm-empty" style="display:none;">
-      <p>No universal products found.</p>
-    </div>
-  </div>
-
-  <div id="bymm-no-results" class="bymm-empty" style="display:none;">
-    <p>No parts found for your vehicle.</p>
-    <a href="/" class="bymm-back-btn">Search Again</a>
-  </div>
-
-</div>
+{%- assign s = block.settings -%}
 
 <style>
-  .bymm-wrap {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 1.5rem 1rem 3rem;
+  :root {
+    --yr-accent:        {{ s.accent_color }};
+    --yr-page-bg:       {{ s.page_bg }};
+    --yr-sidebar-bg:    {{ s.sidebar_bg }};
+    --yr-sidebar-border:{{ s.sidebar_border }};
+    --yr-filter-h:      {{ s.filter_heading_color }};
+    --yr-filter-t:      {{ s.filter_text_color }};
+    --yr-toolbar-bg:    {{ s.toolbar_bg }};
+    --yr-toolbar-border:{{ s.toolbar_border }};
+    --yr-toolbar-t:     {{ s.toolbar_text }};
+    --yr-card-bg:       {{ s.card_bg }};
+    --yr-card-border:   {{ s.card_border }};
+    --yr-card-title:    {{ s.card_title_color }};
+    --yr-card-meta:     {{ s.card_meta_color }};
+    --yr-card-price:    {{ s.card_price_color }};
+    --yr-in-stock:      {{ s.in_stock_color }};
+    --yr-out-stock:     {{ s.out_stock_color }};
+    --yr-fits-bg:       {{ s.fits_badge_bg }};
+    --yr-fits-t:        {{ s.fits_badge_color }};
+    --yr-btn-bg:        {{ s.btn_bg }};
+    --yr-btn-t:         {{ s.btn_text }};
+    --yr-btn-hover:     {{ s.btn_hover_bg }};
+    --yr-radius:        {{ s.card_radius }}px;
+    --yr-gap:           {{ s.card_gap }}px;
+    --yr-font:          {{ s.font_size }}px;
+    --yr-sidebar-w:     {{ s.sidebar_width }}px;
+    --yr-cols:          {{ s.default_cols }};
+    --yr-cols-m:        {{ s.default_cols_mobile }};
+  }
+
+  /* ── wrapper ── */
+  .yr-wrap {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    background: var(--yr-page-bg);
+    padding: 24px 16px;
+    font-size: var(--yr-font);
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+
+  /* ── sidebar ── */
+  .yr-sidebar {
+    width: var(--yr-sidebar-w);
+    flex-shrink: 0;
+    background: var(--yr-sidebar-bg);
+    border: 1px solid var(--yr-sidebar-border);
+    border-radius: 8px;
+    padding: 16px;
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+  .yr-sidebar__title {
+    font-size: 0.95em;
+    font-weight: 700;
+    color: var(--yr-filter-h);
+    margin: 0 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .yr-clear-btn {
+    font-size: 0.8em;
+    font-weight: 500;
+    color: var(--yr-accent);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+  }
+  .yr-filter-group {
+    border: none;
+    margin: 0 0 16px;
+    padding: 0;
+    border-top: 1px solid var(--yr-sidebar-border);
+    padding-top: 14px;
+  }
+  .yr-filter-group legend {
+    font-size: 0.85em;
+    font-weight: 700;
+    color: var(--yr-filter-h);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .yr-filter-group legend svg { transition: transform 0.2s; }
+  .yr-filter-group.yr-collapsed legend svg { transform: rotate(-90deg); }
+  .yr-filter-group__body { display: flex; flex-direction: column; gap: 6px; }
+  .yr-filter-group.yr-collapsed .yr-filter-group__body { display: none; }
+  .yr-filter-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--yr-filter-t);
+    cursor: pointer;
+    font-size: 0.9em;
+    line-height: 1.4;
+  }
+  .yr-filter-label input[type="checkbox"] {
+    width: 15px; height: 15px;
+    accent-color: var(--yr-accent);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .yr-filter-label .yr-count {
+    margin-left: auto;
+    font-size: 0.78em;
+    color: var(--yr-card-meta);
+    background: var(--yr-page-bg);
+    border-radius: 10px;
+    padding: 1px 6px;
+  }
+  .yr-price-range { display: flex; gap: 8px; align-items: center; }
+  .yr-price-input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--yr-sidebar-border);
+    border-radius: 4px;
+    font-size: 0.88em;
+    background: var(--yr-page-bg);
+    color: var(--yr-filter-h);
+    box-sizing: border-box;
+  }
+  .yr-price-input:focus { outline: none; border-color: var(--yr-accent); }
+
+  /* ── main area ── */
+  .yr-main { flex: 1; min-width: 0; }
+
+  /* ── vehicle header bar ── */
+  .yr-vehicle-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: var(--yr-toolbar-bg);
+    border: 1px solid var(--yr-toolbar-border);
+    border-radius: 8px;
+    color: var(--yr-toolbar-t);
+    font-size: 0.9em;
+  }
+  .yr-vehicle-bar__label { font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.08em; color: var(--yr-card-meta); }
+  .yr-vehicle-bar__name { font-weight: 700; font-size: 1.05em; color: var(--yr-filter-h); }
+  .yr-vehicle-bar a { margin-left: auto; font-size: 0.85em; color: var(--yr-accent); text-decoration: underline; white-space: nowrap; }
+
+  /* ── toolbar ── */
+  .yr-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: var(--yr-toolbar-bg);
+    border: 1px solid var(--yr-toolbar-border);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    color: var(--yr-toolbar-t);
+  }
+  .yr-count-label { font-size: 0.85em; color: var(--yr-card-meta); }
+  .yr-toolbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .yr-select {
+    padding: 5px 28px 5px 8px;
+    border: 1px solid var(--yr-sidebar-border);
+    border-radius: 4px;
+    font-size: 0.85em;
+    background: var(--yr-page-bg);
+    color: var(--yr-toolbar-t);
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 7px center;
+    cursor: pointer;
+  }
+  .yr-select:focus { outline: none; border-color: var(--yr-accent); }
+  .yr-col-btns { display: flex; gap: 2px; }
+  .yr-col-btn {
+    width: 28px; height: 28px;
+    border: 1px solid var(--yr-sidebar-border);
+    background: var(--yr-page-bg);
+    border-radius: 4px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--yr-toolbar-t);
+    transition: background 0.1s, color 0.1s;
+  }
+  .yr-col-btn.yr-active, .yr-col-btn:hover { background: var(--yr-accent); color: #fff; border-color: var(--yr-accent); }
+  /* mobile filter toggle */
+  .yr-filter-toggle {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background: var(--yr-page-bg);
+    border: 1px solid var(--yr-sidebar-border);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85em;
+    color: var(--yr-toolbar-t);
     font-family: inherit;
   }
-  .bymm-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    padding-bottom: 1rem;
-    border-bottom: 2px solid #111;
-    margin-bottom: 1.5rem;
-  }
-  .bymm-label {
-    display: block;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #999;
-    margin-bottom: 0.2rem;
-  }
-  .bymm-title {
-    font-size: 1.6rem;
-    font-weight: 800;
-    margin: 0;
-  }
-  .bymm-header-actions {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-  }
-  .bymm-toggle-btns {
-    display: flex;
-    gap: 0.5rem;
-  }
-  .bymm-toggle-btn {
-    font-size: 0.85rem;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    border: 2px solid #111;
-    background: white;
-    color: #111;
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.15s;
-  }
-  .bymm-toggle-btn.active {
-    background: #111;
-    color: white;
-  }
-  .bymm-change {
-    font-size: 0.85rem;
-    color: {{ block.settings.accent_color }};
-    text-decoration: underline;
-    white-space: nowrap;
-  }
-  .bymm-loading {
-    text-align: center;
-    padding: 4rem 2rem;
-    color: #999;
-  }
-  .bymm-spinner {
-    width: 32px;
-    height: 32px;
-    border: 3px solid #eee;
-    border-top-color: #111;
-    border-radius: 50%;
-    animation: bymm-spin 0.7s linear infinite;
-    margin: 0 auto 1rem;
-  }
-  @keyframes bymm-spin { to { transform: rotate(360deg); } }
-  .bymm-sort-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1.25rem;
-  }
-  .bymm-count { font-size: 0.85rem; color: #666; }
-  .bymm-sort-select {
-    padding: 0.4rem 0.75rem;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    font-size: 0.85rem;
-    background: white;
-    cursor: pointer;
-  }
-  .bymm-grid {
+
+  /* ── grid ── */
+  .yr-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1.25rem;
-    margin-bottom: 2rem;
+    grid-template-columns: repeat(var(--yr-cols), 1fr);
+    gap: var(--yr-gap);
   }
-  .bymm-card {
-    border: 1px solid #e5e5e5;
-    border-radius: 6px;
+
+  /* ── card ── */
+  .yr-card {
+    background: var(--yr-card-bg);
+    border: 1px solid var(--yr-card-border);
+    border-radius: var(--yr-radius);
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
     transition: box-shadow 0.2s, transform 0.2s;
-    background: white;
   }
-  .bymm-card:hover {
-    box-shadow: 0 6px 20px rgba(0,0,0,0.09);
-    transform: translateY(-2px);
-  }
-  .bymm-card-img {
-    width: 100%;
+  .yr-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.09); transform: translateY(-2px); }
+  .yr-card__img-wrap {
     aspect-ratio: 1;
-    object-fit: cover;
-    background: #f7f7f7;
-    display: block;
-  }
-  .bymm-card-no-img {
-    width: 100%;
-    aspect-ratio: 1;
-    background: #f7f7f7;
-  }
-  .bymm-card-body { padding: 0.75rem; }
-  .bymm-card-vendor {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #999;
-    margin-bottom: 0.2rem;
-  }
-  .bymm-card-title {
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 0.4rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+    background: var(--yr-page-bg);
     overflow: hidden;
-    line-height: 1.3;
+    position: relative;
   }
-  .bymm-card-price {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #111;
-    margin-bottom: 0.65rem;
+  .yr-card__img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+  .yr-card:hover .yr-card__img { transform: scale(1.04); }
+  .yr-card__no-img { width: 100%; height: 100%; background: #f0f0f0; display: flex; align-items: center; justify-content: center; }
+  .yr-card__no-img svg { opacity: 0.2; }
+  .yr-card__fits {
+    position: absolute; top: 8px; left: 8px;
+    background: var(--yr-fits-bg); color: var(--yr-fits-t);
+    font-size: 0.7em; font-weight: 700; padding: 3px 7px; border-radius: 3px;
+    text-transform: uppercase; letter-spacing: 0.04em;
   }
-  .bymm-card-btn {
-    display: block;
-    width: 100%;
-    padding: 0.55rem;
+  .yr-card__body { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .yr-card__vendor { font-size: 0.72em; text-transform: uppercase; letter-spacing: 0.08em; color: var(--yr-card-meta); }
+  .yr-card__title { font-size: 0.9em; font-weight: 600; color: var(--yr-card-title); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-decoration: none; }
+  .yr-card__title:hover { color: var(--yr-accent); }
+  .yr-card__sku { font-size: 0.72em; color: var(--yr-card-meta); }
+  .yr-card__price-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  .yr-card__price { font-size: 1em; font-weight: 700; color: var(--yr-card-price); }
+  .yr-card__compare { font-size: 0.82em; color: var(--yr-card-meta); text-decoration: line-through; }
+  .yr-card__stock { margin-left: auto; font-size: 0.72em; font-weight: 600; padding: 2px 7px; border-radius: 3px; }
+  .yr-card__stock--in { background: color-mix(in srgb, var(--yr-in-stock) 12%, transparent); color: var(--yr-in-stock); }
+  .yr-card__stock--out { background: color-mix(in srgb, var(--yr-out-stock) 12%, transparent); color: var(--yr-out-stock); }
+  .yr-card__atc {
+    margin-top: auto; padding-top: 10px;
+    width: 100%; padding: 9px; border: none; border-radius: 4px;
+    background: var(--yr-btn-bg); color: var(--yr-btn-t);
+    font-size: 0.85em; font-weight: 700; cursor: pointer;
+    transition: background 0.15s; font-family: inherit;
+    margin-top: 8px;
+  }
+  .yr-card__atc:hover:not(:disabled) { background: var(--yr-btn-hover); }
+  .yr-card__atc:disabled { opacity: 0.45; cursor: not-allowed; }
+  .yr-card__atc.yr-added { background: var(--yr-in-stock); }
+
+  /* ── states ── */
+  .yr-loading, .yr-empty {
     text-align: center;
-    color: white;
-    background: {{ block.settings.button_color }};
-    border: none;
-    border-radius: 4px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    transition: opacity 0.15s;
+    padding: 60px 24px;
+    color: var(--yr-card-meta);
+    font-size: 0.95em;
   }
-  .bymm-card-btn:hover { opacity: 0.85; }
-  .bymm-empty {
-    text-align: center;
-    padding: 4rem 2rem;
-    color: #999;
+  .yr-spinner {
+    width: 36px; height: 36px;
+    border: 3px solid var(--yr-card-border);
+    border-top-color: var(--yr-accent);
+    border-radius: 50%;
+    animation: yr-spin 0.75s linear infinite;
+    margin: 0 auto 16px;
   }
-  .bymm-back-btn {
-    display: inline-block;
-    margin-top: 1rem;
-    padding: 0.65rem 1.5rem;
-    background: #111;
-    color: white;
-    border-radius: 4px;
-    text-decoration: none;
-    font-size: 0.9rem;
-    border: none;
-    cursor: pointer;
+  @keyframes yr-spin { to { transform: rotate(360deg); } }
+  .yr-error { color: var(--yr-out-stock); }
+
+  /* ── pagination ── */
+  .yr-pages { display: flex; justify-content: center; gap: 4px; margin-top: 24px; flex-wrap: wrap; }
+  .yr-page-btn {
+    min-width: 36px; height: 36px; padding: 0 10px;
+    border: 1px solid var(--yr-sidebar-border);
+    background: var(--yr-card-bg); color: var(--yr-toolbar-t);
+    border-radius: 4px; cursor: pointer; font-size: 0.88em;
+    font-family: inherit; transition: background 0.1s, color 0.1s;
   }
-  .bymm-show-more-btn {
-    padding: 0.75rem 2.5rem;
-    background: white;
-    color: #111;
-    border: 2px solid #111;
-    border-radius: 4px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
+  .yr-page-btn:hover, .yr-page-btn.yr-active { background: var(--yr-accent); color: #fff; border-color: var(--yr-accent); }
+
+  /* ── responsive ── */
+  @media (max-width: 900px) {
+    .yr-wrap { flex-direction: column; padding: 12px; }
+    .yr-sidebar {
+      width: 100%;
+      position: fixed; left: 0; top: 0; height: 100vh; z-index: 1000;
+      border-radius: 0; transform: translateX(-110%);
+      transition: transform 0.25s ease;
+      max-height: 100vh; overflow-y: auto;
+      box-shadow: 4px 0 24px rgba(0,0,0,0.18);
+    }
+    .yr-sidebar.yr-open { transform: translateX(0); }
+    .yr-sidebar__close { display: flex !important; }
+    .yr-filter-toggle { display: flex; }
+    .yr-grid { grid-template-columns: repeat(var(--yr-cols-m), 1fr); }
   }
-  .bymm-show-more-btn:hover { background: #111; color: white; }
-  @media (max-width: 768px) {
-    .bymm-grid { grid-template-columns: repeat(2, 1fr); }
-    .bymm-title { font-size: 1.2rem; }
-    .bymm-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    .bymm-header-actions { flex-wrap: wrap; }
+  .yr-sidebar__close {
+    display: none;
+    margin-left: auto; margin-bottom: 12px;
+    background: none; border: none; cursor: pointer;
+    color: var(--yr-filter-h); padding: 4px;
   }
+  .yr-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4); z-index: 999;
+  }
+  .yr-overlay.yr-open { display: block; }
 </style>
 
+<div class="yr-overlay" id="yr-overlay"></div>
+
+<div class="yr-wrap" id="yr-wrap">
+
+  <!-- ── Sidebar filters ── -->
+  <aside class="yr-sidebar" id="yr-sidebar" aria-label="Filters">
+    <button class="yr-sidebar__close" id="yr-sidebar-close" aria-label="Close filters">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="yr-sidebar__title">
+      Filters
+      <button class="yr-clear-btn" id="yr-clear-all">Clear all</button>
+    </div>
+    <div id="yr-filters-body">
+      <!-- injected by JS -->
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="yr-main">
+
+    <!-- vehicle header -->
+    <div class="yr-vehicle-bar" id="yr-vehicle-bar" style="display:none">
+      <div>
+        <div class="yr-vehicle-bar__label">Showing parts for</div>
+        <div class="yr-vehicle-bar__name" id="yr-vehicle-name"></div>
+      </div>
+      <a href="/">Change vehicle</a>
+    </div>
+
+    <!-- toolbar -->
+    <div class="yr-toolbar">
+      <button class="yr-filter-toggle" id="yr-filter-toggle" aria-expanded="false" aria-controls="yr-sidebar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="12" y1="18" x2="20" y2="18"/></svg>
+        Filters
+      </button>
+      <span class="yr-count-label" id="yr-count"></span>
+      <div class="yr-toolbar-right">
+        {%- if s.show_sort -%}
+        <label style="display:flex;align-items:center;gap:5px;font-size:0.85em;color:{{ s.toolbar_text }}">
+          Sort
+          <select class="yr-select" id="yr-sort">
+            <option value="default">Featured</option>
+            <option value="stock">In stock first</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="title-asc">Name: A → Z</option>
+            <option value="vendor-asc">Brand: A → Z</option>
+          </select>
+        </label>
+        {%- endif -%}
+        {%- if s.allow_per_page_toggle -%}
+        <label style="display:flex;align-items:center;gap:5px;font-size:0.85em;color:{{ s.toolbar_text }}">
+          Show
+          <select class="yr-select" id="yr-per-page">
+            <option value="12" {% if s.default_per_page == '12' %}selected{% endif %}>12</option>
+            <option value="24" {% if s.default_per_page == '24' %}selected{% endif %}>24</option>
+            <option value="36" {% if s.default_per_page == '36' %}selected{% endif %}>36</option>
+            <option value="48" {% if s.default_per_page == '48' %}selected{% endif %}>48</option>
+          </select>
+        </label>
+        {%- endif -%}
+        {%- if s.allow_col_toggle -%}
+        <div class="yr-col-btns" role="group" aria-label="Columns">
+          <button class="yr-col-btn" data-cols="2" aria-label="2 columns">2</button>
+          <button class="yr-col-btn" data-cols="3" aria-label="3 columns">3</button>
+          <button class="yr-col-btn" data-cols="4" aria-label="4 columns">4</button>
+          <button class="yr-col-btn" data-cols="5" aria-label="5 columns">5</button>
+        </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- results output -->
+    <div id="yr-out">
+      <div class="yr-loading">
+        <div class="yr-spinner"></div>
+        <p>{{ s.loading_text }}</p>
+      </div>
+    </div>
+
+    <!-- pagination -->
+    <div class="yr-pages" id="yr-pages"></div>
+
+  </main>
+</div>
+
 <script>
-  var SUPABASE_URL = 'https://mpvhnycxwntslepogfuc.supabase.co';
-  var SUPABASE_ANON_KEY = 'sb_publishable_shCSxRk-MJJDWblwk9IJwQ_iCwrl3CT';
+(function () {
+  /* ── Config ── */
+  var SB_URL  = 'https://mpvhnycxwntslepogfuc.supabase.co';
+  var SB_KEY  = 'sb_publishable_shCSxRk-MJJDWblwk9IJwQ_iCwrl3CT';
+  var SHOW_FILTER_TYPE   = {{ s.filter_type   | json }};
+  var SHOW_FILTER_STOCK  = {{ s.filter_stock  | json }};
+  var SHOW_FILTER_PRICE  = {{ s.filter_price  | json }};
+  var SHOW_FILTER_VENDOR = {{ s.filter_vendor | json }};
+  var SHOW_VENDOR   = {{ s.show_vendor      | json }};
+  var SHOW_SKU      = {{ s.show_sku         | json }};
+  var SHOW_STOCK    = {{ s.show_stock_badge | json }};
+  var SHOW_ATC      = {{ s.show_atc         | json }};
+  var SHOW_FITS     = {{ s.show_fits_badge  | json }};
+  var ATC_LABEL     = {{ s.atc_label        | json }};
+  var OOS_LABEL     = {{ s.out_of_stock_label | json }};
+  var EMPTY_TEXT    = {{ s.empty_text       | json }};
+  var CHOOSE_TEXT   = {{ s.choose_vehicle_text | json }};
+  var DEFAULT_COLS  = {{ s.default_cols     | json }};
+  var MONEY_FMT     = {{ shop.money_format  | json }};
 
-  var urlParams = new URLSearchParams(window.location.search);
-  var SELECTED_MAKE  = urlParams.get('make') || '';
-  var SELECTED_MODEL = urlParams.get('model') || '';
-  var SELECTED_YEAR  = urlParams.get('year') || '';
+  /* ── State ── */
+  var allItems  = [];   // raw product objects
+  var cols      = Number(DEFAULT_COLS);
+  var perPage   = {{ s.default_per_page }};
+  var page      = 1;
+  var sortKey   = 'default';
+  var filterState = { stock: false, types: {}, vendors: {}, minPrice: '', maxPrice: '' };
 
-  var HEADERS = {
-    apikey: SUPABASE_ANON_KEY,
-    Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
-    'Content-Type': 'application/json'
-  };
-
-  var allProducts = [];
-  var filteredProducts = [];
-  var sortOrder = 'default';
-  var currentPage = 1;
-  var PAGE_SIZE = 20;
-  var universalLoaded = false;
-  var universalProducts = [];
-
-  var titleEl      = document.getElementById('bymm-title');
-  var loadingEl    = document.getElementById('bymm-loading');
-  var layoutEl     = document.getElementById('bymm-layout');
-  var gridEl       = document.getElementById('bymm-grid');
-  var emptyEl      = document.getElementById('bymm-empty');
-  var noResultsEl  = document.getElementById('bymm-no-results');
-  var countEl      = document.getElementById('bymm-count');
-  var showMoreWrap = document.getElementById('bymm-show-more-wrap');
-  var remainingEl  = document.getElementById('bymm-remaining');
-  var uniGrid      = document.getElementById('bymm-universal-grid');
-  var uniEmpty     = document.getElementById('bymm-universal-empty');
-
-  function buildCard(p) {
-    var img    = p.image_url || p.featured_image || '';
-    var title  = p.product_title || p.title || 'Product';
-    var price  = p.price ? 'R ' + parseFloat(p.price).toFixed(2) : '';
-    var handle = p.product_handle || p.handle || '';
-    var vendor = p.vendor || '';
-
-    return '<div class="bymm-card">' +
-      (img
-        ? '<img class="bymm-card-img" src="' + img + '" alt="' + title + '" loading="lazy">'
-        : '<div class="bymm-card-no-img"></div>') +
-      '<div class="bymm-card-body">' +
-        (vendor ? '<p class="bymm-card-vendor">' + vendor + '</p>' : '') +
-        '<p class="bymm-card-title">' + title + '</p>' +
-        (price ? '<p class="bymm-card-price">' + price + '</p>' : '') +
-        (handle ? '<a href="/products/' + handle + '" class="bymm-card-btn">View Product</a>' : '') +
-      '</div></div>';
+  /* ── Helpers ── */
+  function $(id) { return document.getElementById(id); }
+  function sbGet(path) {
+    return fetch(SB_URL + '/rest/v1/' + path, {
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
+    }).then(function (r) { return r.json(); });
+  }
+  function money(cents) {
+    var n = cents / 100;
+    var fmt = MONEY_FMT || '{{amount}}';
+    return fmt.replace(/\{\{\s*amount[^}]*\}\}/, n.toFixed(2)).replace(/<[^>]+>/g, '');
+  }
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function(c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function setCols(n) {
+    cols = n;
+    document.documentElement.style.setProperty('--yr-cols', n);
+    document.querySelectorAll('.yr-col-btn').forEach(function(b) {
+      b.classList.toggle('yr-active', Number(b.dataset.cols) === n);
+    });
   }
 
-  function applySort() {
-    var result = allProducts.slice();
-    if (sortOrder === 'price-asc') {
-      result.sort(function(a, b) { return parseFloat(a.price || 0) - parseFloat(b.price || 0); });
-    } else if (sortOrder === 'price-desc') {
-      result.sort(function(a, b) { return parseFloat(b.price || 0) - parseFloat(a.price || 0); });
-    } else if (sortOrder === 'title-asc') {
-      result.sort(function(a, b) { return (a.product_title || a.title || '').localeCompare(b.product_title || b.title || ''); });
-    } else if (sortOrder === 'title-desc') {
-      result.sort(function(a, b) { return (b.product_title || b.title || '').localeCompare(a.product_title || a.title || ''); });
-    }
-    filteredProducts = result;
-    renderGrid();
+  /* ── URL params ── */
+  var sp    = new URLSearchParams(window.location.search);
+  var make  = sp.get('make')  || '';
+  var model = sp.get('model') || '';
+  var year  = sp.get('year')  || '';
+
+  /* ── Vehicle bar ── */
+  if (make && model) {
+    var vbar = $('yr-vehicle-bar');
+    if (vbar) vbar.style.display = '';
+    var vname = $('yr-vehicle-name');
+    if (vname) vname.textContent = [year, make, model].filter(Boolean).join(' ');
   }
 
-  function renderGrid() {
-    var total   = filteredProducts.length;
-    var showing = Math.min(currentPage * PAGE_SIZE, total);
-    var visible = filteredProducts.slice(0, showing);
-
-    countEl.textContent = total + ' part(s) found';
-
-    if (total === 0) {
-      gridEl.innerHTML = '';
-      emptyEl.style.display = 'block';
-      showMoreWrap.style.display = 'none';
-    } else {
-      emptyEl.style.display = 'none';
-      gridEl.innerHTML = visible.map(buildCard).join('');
-      if (showing < total) {
-        showMoreWrap.style.display = 'block';
-        remainingEl.textContent = '(' + (total - showing) + ' more)';
-      } else {
-        showMoreWrap.style.display = 'none';
-      }
-    }
+  /* ── Sidebar mobile toggle ── */
+  var overlay = $('yr-overlay');
+  var sidebar = $('yr-sidebar');
+  function openSidebar() {
+    sidebar.classList.add('yr-open');
+    overlay.classList.add('yr-open');
+    $('yr-filter-toggle').setAttribute('aria-expanded', 'true');
   }
+  function closeSidebar() {
+    sidebar.classList.remove('yr-open');
+    overlay.classList.remove('yr-open');
+    $('yr-filter-toggle').setAttribute('aria-expanded', 'false');
+  }
+  $('yr-filter-toggle').addEventListener('click', openSidebar);
+  $('yr-sidebar-close').addEventListener('click', closeSidebar);
+  overlay.addEventListener('click', closeSidebar);
 
-  document.getElementById('btn-fitment').addEventListener('click', function() {
-    document.getElementById('btn-fitment').classList.add('active');
-    document.getElementById('btn-universal').classList.remove('active');
-    gridEl.style.display = 'grid';
-    emptyEl.style.display = filteredProducts.length === 0 ? 'block' : 'none';
-    showMoreWrap.style.display = filteredProducts.length > PAGE_SIZE ? 'block' : 'none';
-    uniGrid.style.display = 'none';
-    uniEmpty.style.display = 'none';
-    countEl.textContent = filteredProducts.length + ' part(s) found';
+  /* ── Column toggle ── */
+  setCols(cols);
+  document.querySelectorAll('.yr-col-btn').forEach(function(b) {
+    b.addEventListener('click', function() { setCols(Number(b.dataset.cols)); render(); });
   });
 
-  document.getElementById('btn-universal').addEventListener('click', async function() {
-    document.getElementById('btn-universal').classList.add('active');
-    document.getElementById('btn-fitment').classList.remove('active');
-    gridEl.style.display = 'none';
-    emptyEl.style.display = 'none';
-    showMoreWrap.style.display = 'none';
+  /* ── Per-page ── */
+  var perPageSel = $('yr-per-page');
+  if (perPageSel) perPageSel.addEventListener('change', function() { perPage = Number(perPageSel.value); page = 1; render(); });
 
-    if (!universalLoaded) {
-      countEl.textContent = 'Loading universal products...';
-      universalProducts = await loadUniversalProducts();
-      universalLoaded = true;
-    }
+  /* ── Sort ── */
+  var sortSel = $('yr-sort');
+  if (sortSel) sortSel.addEventListener('change', function() { sortKey = sortSel.value; page = 1; render(); });
 
-    if (universalProducts.length === 0) {
-      uniGrid.style.display = 'none';
-      uniEmpty.style.display = 'block';
-      countEl.textContent = '0 part(s) found';
-    } else {
-      uniGrid.style.display = 'grid';
-      uniEmpty.style.display = 'none';
-      uniGrid.innerHTML = universalProducts.map(buildCard).join('');
-      countEl.textContent = universalProducts.length + ' part(s) found';
-    }
+  /* ── Clear all ── */
+  $('yr-clear-all').addEventListener('click', function() {
+    filterState = { stock: false, types: {}, vendors: {}, minPrice: '', maxPrice: '' };
+    document.querySelectorAll('.yr-filter-label input[type="checkbox"]').forEach(function(cb) { cb.checked = false; });
+    var minEl = document.getElementById('yr-price-min');
+    var maxEl = document.getElementById('yr-price-max');
+    if (minEl) minEl.value = '';
+    if (maxEl) maxEl.value = '';
+    page = 1;
+    render();
   });
 
-  document.getElementById('bymm-sort').addEventListener('change', function(e) {
-    sortOrder = e.target.value;
-    currentPage = 1;
-    applySort();
-  });
-
-  document.getElementById('bymm-show-more').addEventListener('click', function() {
-    currentPage++;
-    renderGrid();
-    var cards = gridEl.querySelectorAll('.bymm-card');
-    var firstNew = cards[(currentPage - 1) * PAGE_SIZE];
-    if (firstNew) firstNew.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-
-  async function loadFittedProducts() {
-    var body = '{"p_make":"' + SELECTED_MAKE + '","p_model":"' + SELECTED_MODEL + '","p_year":"' + SELECTED_YEAR + '"}';
-    var res = await fetch(
-      SUPABASE_URL + '/rest/v1/rpc/get_fitment_products',
-      { method: 'POST', headers: HEADERS, body: body }
-    );
-    var supabaseProducts = await res.json();
-    if (!supabaseProducts || supabaseProducts.length === 0) return [];
-
-    var fetchPromises = supabaseProducts
-      .filter(function(p) { return p.product_handle; })
-      .map(function(sp) {
-        return fetch('/products/' + sp.product_handle + '.js')
-          .then(function(r) { return r.json(); })
-          .then(function(d) {
-            return {
-              product_title: d.title,
-              product_handle: d.handle,
-              vendor: d.vendor,
-              product_type: d.type,
-              tags: d.tags || [],
-              price: d.price ? (d.price / 100).toFixed(2) : null,
-              image_url: d.featured_image,
-              available: d.available,
-              shopify_product_id: sp.shopify_product_id
-            };
-          })
-          .catch(function() { return null; });
-      });
-
-    var products = (await Promise.all(fetchPromises)).filter(function(p) { return p !== null; });
-    return products;
-  }
-
-  var UNIVERSAL_EXCLUDE_KEYWORDS = ['brake pad', 'cv boot', 'brake pads', 'cv boots', 'Fork Seal', 'Fork Seals', 'Dust Kit', 'Transmission', 'Seal Kit', 'Fuel Pump', 'Foot Peg', 'Foot Pegs', 'Shim','Flange', 'Dust Kit', 'Oil & Dust', 'Seal and Dust'];
-
-  async function loadUniversalProducts() {
-    try {
-      var res = await fetch(
-        SUPABASE_URL + '/rest/v1/rpc/get_universal_products',
-        { method: 'POST', headers: HEADERS, body: '{}' }
-      );
-      var data = await res.json();
-      if (!data) return [];
-
-      // Filter out excluded products by title keyword
-      return data.filter(function(p) {
-        var title = (p.product_title || '').toLowerCase();
-        return !UNIVERSAL_EXCLUDE_KEYWORDS.some(function(keyword) {
-          return title.indexOf(keyword) !== -1;
-        });
-      });
-    } catch (err) {
-      console.error('Universal products error:', err);
-      return [];
-    }
-  }
-
-  async function init() {
-    if (!SELECTED_MAKE || !SELECTED_MODEL || !SELECTED_YEAR) {
-      loadingEl.style.display = 'none';
-      noResultsEl.style.display = 'block';
+  /* ── Load data ── */
+  function loadData() {
+    if (!make || !model || !year) {
+      $('yr-out').innerHTML = '<div class="yr-empty">' + esc(CHOOSE_TEXT) + '</div>';
+      $('yr-count').textContent = '';
+      buildFilters([]);
       return;
     }
+    $('yr-out').innerHTML = '<div class="yr-loading"><div class="yr-spinner"></div><p>{{ s.loading_text | escape }}</p></div>';
 
-    titleEl.textContent = SELECTED_YEAR + ' ' + SELECTED_MAKE + ' ' + SELECTED_MODEL;
+    var fitReq  = sbGet('rpc/get_fitment_products?p_make=' + encodeURIComponent(make) + '&p_model=' + encodeURIComponent(model) + '&p_year=' + encodeURIComponent(year));
+    var univReq = sbGet('rpc/get_universal_products');
 
-    try {
-      var fittedData = await loadFittedProducts();
-      loadingEl.style.display = 'none';
-
-      if (!fittedData || fittedData.length === 0) {
-        noResultsEl.style.display = 'block';
-      } else {
-        layoutEl.style.display = 'block';
-        allProducts = fittedData;
-        filteredProducts = allProducts.slice();
-        renderGrid();
+    Promise.all([fitReq, univReq]).then(function(results) {
+      var fitRows  = results[0] || [];
+      var univRows = results[1] || [];
+      var seen = {}, handles = [];
+      fitRows.forEach(function(r)  { if (r.handle && !seen[r.handle])  { seen[r.handle] = 1;  handles.push(r.handle); } });
+      univRows.forEach(function(r) { if (r.handle && !seen[r.handle])  { seen[r.handle] = 1;  handles.push(r.handle); } });
+      if (!handles.length) {
+        allItems = [];
+        buildFilters([]);
+        render();
+        return;
       }
+      // batch fetch shopify products
+      var chunks = [], size = 20;
+      for (var i = 0; i < handles.length; i += size) chunks.push(handles.slice(i, i + size));
+      return Promise.all(chunks.map(function(batch) {
+        return Promise.all(batch.map(function(h) {
+          return fetch('/products/' + h + '.js').then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; });
+        }));
+      })).then(function(groups) {
+        var products = [];
+        groups.forEach(function(g) { g.forEach(function(p) { if (p) products.push(p); }); });
+        allItems = products.map(function(p, idx) {
+          var v = (p.variants || []).find(function(x) { return x.available; }) || (p.variants || [])[0] || {};
+          return {
+            idx:      idx,
+            handle:   p.handle,
+            title:    p.title || '',
+            vendor:   p.vendor || '',
+            type:     p.product_type || '',
+            price:    Number(v.price) || 0,
+            compare:  Number(v.compare_at_price) || 0,
+            available:!!p.available,
+            variantId:v.id,
+            sku:      v.sku || '',
+            image:    p.featured_image || null
+          };
+        });
+        buildFilters(allItems);
+        page = 1;
+        render();
+      });
+    }).catch(function(e) {
+      $('yr-out').innerHTML = '<div class="yr-empty yr-error">Failed to load results. Please try again.</div>';
+      console.error(e);
+    });
+  }
 
-    } catch (err) {
-      loadingEl.textContent = 'Failed to load results. Please try again.';
-      console.error(err);
+  /* ── Build sidebar filters (from live Shopify data) ── */
+  function buildFilters(items) {
+    var fb = $('yr-filters-body');
+    if (!fb) return;
+    fb.innerHTML = '';
+
+    // In stock
+    if (SHOW_FILTER_STOCK) {
+      var inStockCount = items.filter(function(i) { return i.available; }).length;
+      fb.appendChild(makeGroup('Availability', [
+        makeCheckRow('In stock only', 'stock', null, inStockCount, function(checked) {
+          filterState.stock = checked; page = 1; render();
+        })
+      ]));
+    }
+
+    // Price range
+    if (SHOW_FILTER_PRICE) {
+      var prices = items.map(function(i) { return i.price / 100; });
+      var lo = prices.length ? Math.floor(Math.min.apply(null, prices)) : 0;
+      var hi = prices.length ? Math.ceil(Math.max.apply(null, prices)) : 999;
+      var priceGroup = makeGroup('Price', []);
+      var priceBody = priceGroup.querySelector('.yr-filter-group__body');
+      var priceHtml = '<div class="yr-price-range">' +
+        '<input class="yr-price-input" type="number" id="yr-price-min" placeholder="R ' + lo + '" min="0" style="width:80px">' +
+        '<span style="color:var(--yr-card-meta)">–</span>' +
+        '<input class="yr-price-input" type="number" id="yr-price-max" placeholder="R ' + hi + '" min="0" style="width:80px">' +
+        '</div>';
+      priceBody.innerHTML = priceHtml;
+      var apply = function() {
+        filterState.minPrice = document.getElementById('yr-price-min').value;
+        filterState.maxPrice = document.getElementById('yr-price-max').value;
+        page = 1; render();
+      };
+      priceBody.querySelectorAll('input').forEach(function(inp) { inp.addEventListener('change', apply); });
+      fb.appendChild(priceGroup);
+    }
+
+    // Product type
+    if (SHOW_FILTER_TYPE) {
+      var types = {};
+      items.forEach(function(i) { if (i.type) types[i.type] = (types[i.type] || 0) + 1; });
+      var typeKeys = Object.keys(types).sort();
+      if (typeKeys.length) {
+        fb.appendChild(makeGroup('Product Type', typeKeys.map(function(t) {
+          return makeCheckRow(t, 'type', t, types[t], function(checked, val) {
+            filterState.types[val] = checked; page = 1; render();
+          });
+        })));
+      }
+    }
+
+    // Vendor
+    if (SHOW_FILTER_VENDOR) {
+      var vendors = {};
+      items.forEach(function(i) { if (i.vendor) vendors[i.vendor] = (vendors[i.vendor] || 0) + 1; });
+      var vendorKeys = Object.keys(vendors).sort();
+      if (vendorKeys.length) {
+        fb.appendChild(makeGroup('Brand / Vendor', vendorKeys.map(function(v) {
+          return makeCheckRow(v, 'vendor', v, vendors[v], function(checked, val) {
+            filterState.vendors[val] = checked; page = 1; render();
+          });
+        })));
+      }
     }
   }
 
-  init();
+  function makeGroup(title, children) {
+    var fs = document.createElement('fieldset');
+    fs.className = 'yr-filter-group';
+    var leg = document.createElement('legend');
+    leg.innerHTML = esc(title) + '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>';
+    leg.addEventListener('click', function() { fs.classList.toggle('yr-collapsed'); });
+    fs.appendChild(leg);
+    var body = document.createElement('div');
+    body.className = 'yr-filter-group__body';
+    children.forEach(function(c) { body.appendChild(c); });
+    fs.appendChild(body);
+    return fs;
+  }
+
+  function makeCheckRow(label, filterType, value, count, onChange) {
+    var lbl = document.createElement('label');
+    lbl.className = 'yr-filter-label';
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    if (filterType === 'stock') cb.checked = filterState.stock;
+    else if (filterType === 'type') cb.checked = !!filterState.types[value];
+    else if (filterType === 'vendor') cb.checked = !!filterState.vendors[value];
+    cb.addEventListener('change', function() { onChange(cb.checked, value); });
+    var span = document.createElement('span');
+    span.textContent = label;
+    lbl.appendChild(cb);
+    lbl.appendChild(span);
+    if (count != null) {
+      var cnt = document.createElement('span');
+      cnt.className = 'yr-count';
+      cnt.textContent = count;
+      lbl.appendChild(cnt);
+    }
+    return lbl;
+  }
+
+  /* ── Filter + sort ── */
+  function getFiltered() {
+    var activeTypes   = Object.keys(filterState.types).filter(function(k) { return filterState.types[k]; });
+    var activeVendors = Object.keys(filterState.vendors).filter(function(k) { return filterState.vendors[k]; });
+    var minP = filterState.minPrice === '' ? -Infinity : Number(filterState.minPrice) * 100;
+    var maxP = filterState.maxPrice === '' ? Infinity  : Number(filterState.maxPrice) * 100;
+
+    var list = allItems.filter(function(i) {
+      if (filterState.stock && !i.available) return false;
+      if (activeTypes.length   && activeTypes.indexOf(i.type) < 0)     return false;
+      if (activeVendors.length && activeVendors.indexOf(i.vendor) < 0) return false;
+      if (i.price < minP || i.price > maxP) return false;
+      return true;
+    });
+
+    var cmp = {
+      'default':    function(a, b) { return a.idx - b.idx; },
+      'stock':      function(a, b) { return (b.available - a.available) || (a.idx - b.idx); },
+      'price-asc':  function(a, b) { return a.price - b.price; },
+      'price-desc': function(a, b) { return b.price - a.price; },
+      'title-asc':  function(a, b) { return a.title.localeCompare(b.title); },
+      'vendor-asc': function(a, b) { return a.vendor.localeCompare(b.vendor) || a.title.localeCompare(b.title); }
+    }[sortKey] || function(a, b) { return a.idx - b.idx; };
+
+    list.sort(cmp);
+    // out-of-stock last
+    list = list.filter(function(i) { return i.available; }).concat(list.filter(function(i) { return !i.available; }));
+    return list;
+  }
+
+  /* ── Render ── */
+  function render() {
+    var list  = getFiltered();
+    var total = list.length;
+    var pages = Math.max(1, Math.ceil(total / perPage));
+    if (page > pages) page = pages;
+    var shown = list.slice((page - 1) * perPage, page * perPage);
+
+    // count
+    var cntEl = $('yr-count');
+    if (cntEl) cntEl.textContent = total + ' product' + (total !== 1 ? 's' : '') + ' found';
+
+    // output
+    var out = $('yr-out');
+    if (!total) {
+      out.innerHTML = '<div class="yr-empty">' + esc(EMPTY_TEXT) + '</div>';
+      $('yr-pages').innerHTML = '';
+      return;
+    }
+    var grid = document.createElement('div');
+    grid.className = 'yr-grid';
+    shown.forEach(function(it) { grid.appendChild(buildCard(it)); });
+    out.innerHTML = '';
+    out.appendChild(grid);
+
+    // pagination
+    var pagesEl = $('yr-pages');
+    pagesEl.innerHTML = '';
+    if (pages > 1) {
+      for (var p2 = 1; p2 <= pages; p2++) {
+        (function(p2) {
+          var btn = document.createElement('button');
+          btn.className = 'yr-page-btn' + (p2 === page ? ' yr-active' : '');
+          btn.textContent = p2;
+          btn.addEventListener('click', function() { page = p2; render(); window.scrollTo({top: 0, behavior: 'smooth'}); });
+          pagesEl.appendChild(btn);
+        })(p2);
+      }
+    }
+  }
+
+  /* ── Build card ── */
+  function buildCard(it) {
+    var url = '/products/' + it.handle + (it.variantId ? '?variant=' + it.variantId : '');
+    var card = document.createElement('article');
+    card.className = 'yr-card';
+
+    // image
+    var imgWrap = document.createElement('div');
+    imgWrap.className = 'yr-card__img-wrap';
+    if (it.image) {
+      var img = document.createElement('img');
+      var src = it.image.indexOf('?') >= 0 ? it.image + '&width=600' : it.image + '?width=600';
+      img.src = src; img.alt = esc(it.title); img.className = 'yr-card__img'; img.loading = 'lazy';
+      imgWrap.appendChild(img);
+    } else {
+      imgWrap.innerHTML = '<div class="yr-card__no-img"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>';
+    }
+    if (SHOW_FITS) {
+      var badge = document.createElement('span');
+      badge.className = 'yr-card__fits';
+      badge.textContent = 'Fits';
+      imgWrap.appendChild(badge);
+    }
+    card.appendChild(imgWrap);
+
+    // body
+    var body = document.createElement('div');
+    body.className = 'yr-card__body';
+    if (SHOW_VENDOR && it.vendor) {
+      var vend = document.createElement('span');
+      vend.className = 'yr-card__vendor';
+      vend.textContent = it.vendor;
+      body.appendChild(vend);
+    }
+    var titleEl = document.createElement('a');
+    titleEl.className = 'yr-card__title';
+    titleEl.href = url;
+    titleEl.textContent = it.title;
+    body.appendChild(titleEl);
+
+    if (SHOW_SKU && it.sku) {
+      var skuEl = document.createElement('span');
+      skuEl.className = 'yr-card__sku';
+      skuEl.textContent = 'SKU: ' + it.sku;
+      body.appendChild(skuEl);
+    }
+
+    // price row
+    var priceRow = document.createElement('div');
+    priceRow.className = 'yr-card__price-row';
+    var priceEl = document.createElement('span');
+    priceEl.className = 'yr-card__price';
+    priceEl.textContent = money(it.price);
+    priceRow.appendChild(priceEl);
+    if (it.compare && it.compare > it.price) {
+      var cmpEl = document.createElement('span');
+      cmpEl.className = 'yr-card__compare';
+      cmpEl.textContent = money(it.compare);
+      priceRow.appendChild(cmpEl);
+    }
+    if (SHOW_STOCK) {
+      var stockEl = document.createElement('span');
+      stockEl.className = 'yr-card__stock ' + (it.available ? 'yr-card__stock--in' : 'yr-card__stock--out');
+      stockEl.textContent = it.available ? 'In Stock' : OOS_LABEL;
+      priceRow.appendChild(stockEl);
+    }
+    body.appendChild(priceRow);
+
+    // ATC
+    if (SHOW_ATC) {
+      var btn = document.createElement('button');
+      btn.className = 'yr-card__atc';
+      btn.textContent = it.available ? ATC_LABEL : OOS_LABEL;
+      btn.disabled = !it.available;
+      btn.addEventListener('click', function() {
+        btn.disabled = true; btn.textContent = 'Adding…';
+        fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ items: [{ id: it.variantId, quantity: 1 }] })
+        }).then(function(r) { return r.json(); }).then(function() {
+          btn.textContent = 'Added ✓'; btn.classList.add('yr-added');
+          setTimeout(function() { btn.textContent = ATC_LABEL; btn.classList.remove('yr-added'); btn.disabled = false; }, 2000);
+          document.dispatchEvent(new CustomEvent('cart:refresh'));
+        }).catch(function() { btn.textContent = ATC_LABEL; btn.disabled = false; });
+      });
+      body.appendChild(btn);
+    }
+    card.appendChild(body);
+    return card;
+  }
+
+  /* ── Boot ── */
+  setCols(cols);
+  loadData();
+})();
 </script>
