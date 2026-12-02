@@ -809,6 +809,19 @@
   document.addEventListener('shopify:section:load', boot);
   document.addEventListener('shopify:block:select', function () { refreshBadges(); });
 
+  /* ---------- Cart attribute: sync active vehicle to order notes ---------- */
+  function syncVehicleToCart(vehicle) {
+    var label = vehicle
+      ? [vehicle.make && vehicle.make.name, vehicle.model && vehicle.model.name, vehicle.year].filter(Boolean).join(' ')
+      : '';
+    fetch('/cart/update.js', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify({attributes: {'Vehicle': label}})
+    }).catch(function () { /* silent fail – cart may not exist yet */ });
+  }
+  document.addEventListener('bitsy:vehicle', function (e) { syncVehicleToCart(e.detail); });
+
   window.BitsyAuto = {config: config, garage: garage, openGarage: function () { modal.open(null); }, refresh: boot};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
