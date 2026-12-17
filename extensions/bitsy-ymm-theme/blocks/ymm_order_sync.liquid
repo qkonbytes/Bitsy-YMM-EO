@@ -1,0 +1,14 @@
+{%- comment -%}
+  App embed: records the shopper's selected vehicle (Year/Make/Model) on the cart on
+  every page, so it shows under "Additional details" on the order in Shopify admin.
+  Enable once: Online Store > Themes > Customize > App embeds > "EMD YMM order sync".
+{%- endcomment -%}
+<script src="{{ 'ymm-order-sync.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "EMD YMM order sync",
+  "target": "body",
+  "settings": []
+}
+{% endschema %}
