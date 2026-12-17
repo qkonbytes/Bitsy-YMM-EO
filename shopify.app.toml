@@ -22,5 +22,8 @@ redirect_urls = [
   "https://bitsy-ymm-eo.vercel.app/api/auth-callback"
 ]
 
+[network_access]
+allowed_sources = ["https://mpvhnycxwntslepogfuc.supabase.co"]
+
 [sidekick]
 extensions_summary = "YMM fitment search and compatibility checker for vehicle parts"
